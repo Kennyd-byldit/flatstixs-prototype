@@ -126,3 +126,12 @@ label { display: grid; gap: .36rem; color: var(--muted); font-size: .72rem; font
   .app { margin-top: 1.5rem; margin-bottom: 1.5rem; height: min(920px, calc(100dvh - 3rem)); border: 10px solid #050607; border-radius: 48px; box-shadow: 0 30px 75px rgba(7,10,12,.28); }
   .bottom-nav { bottom: calc(1.5rem + max(.72rem, env(safe-area-inset-bottom))); }
 }
+.precision-landing { justify-content: center; gap: 2rem; text-align: center; }
+.landing-lockup { display: grid; justify-items: center; }
+.landing-logo { width: min(34vw, 132px); max-width: 132px; margin: 0 auto 1rem; filter: drop-shadow(0 18px 26px rgba(47,155,255,.18)); }
+.precision-landing .brand-mark { margin-bottom: 1.2rem; }
+.precision-landing h1 { max-width: 350px; margin: 0 auto .9rem; font-size: clamp(3rem, 14vw, 4.45rem); }
+.landing-copy { max-width: 320px; margin: 0 auto; font-size: .92rem; }
+.landing-actions { width: 100%; margin-top: .35rem; }
+.landing-actions .text-button { background: transparent; border-color: transparent; color: var(--muted); box-shadow: none; }
+.landing-actions .text-button:hover { color: var(--blue-soft); }

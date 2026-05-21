@@ -1,3 +1,6 @@
+const ASSET_BASE = location.pathname.includes('/demo/') ? '../' : '';
+const LOGO_MARK = `${ASSET_BASE}brand/flatstixs-mark-split-depth.svg`;
+
 const IMG = {
   hero: 'https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900',
   face: 'https://www.scottycameron.com/media/uhoop0kj/2025studiostyle_newport2_face.jpg',
@@ -183,22 +186,16 @@ function photo(src, cls = 'hero-photo', alt = 'Putter photo') {
 
 function renderLanding() {
   return `
-    <section class="screen landing">
-      <div>
+    <section class="screen landing precision-landing">
+      <div class="landing-lockup">
+        <img class="landing-logo" src="${LOGO_MARK}" alt="FlatStiks mark" />
         <p class="brand-mark">FlatStiks</p>
-        <div class="hero-word"><h1>Show. Trade. Collect.</h1></div>
-        <p class="muted">A mobile-first social platform for putter collectors. Build your collection, follow other collectors, and discover the next flatstick you cannot stop thinking about.</p>
+        <h1>A Clubhouse for FlatStik Collectors.</h1>
+        <p class="muted landing-copy">Show off your collection, follow other collectors, and find the next FlatStik for your bag.</p>
       </div>
-      <div class="hero-panel">
-        ${photo(IMG.hero, 'hero-photo', 'Scotty Cameron Newport 2 putter')}
-        <div class="stat-row">
-          <div><strong>Social</strong><span>Collector feed</span></div>
-          <div><strong>Collection</strong><span>Your putters</span></div>
-          <div><strong>Trade</strong><span>Future-ready</span></div>
-        </div>
-      </div>
-      <div class="stack">
+      <div class="stack landing-actions">
         <button class="btn block" data-route="create">Create Account</button>
+        <button class="text-button block" data-action="login">Already have an account? Log in</button>
         ${IS_PROTOTYPE ? '<button class="ghost block" data-action="quick-start">Explore Prototype</button>' : ''}
       </div>
     </section>
@@ -521,6 +518,7 @@ document.addEventListener('click', (event) => {
     saveState();
     render();
   }
+  if (action === 'login') showToast('Login will connect when Supabase Auth is added.');
   if (action === 'quick-start') {
     state.onboarded = true;
     setRoute('home');

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">FlatStiks Split Depth Mark</title>
+  <desc id="desc">Selected FlatStiks app icon mark: FS monogram in a technical dial with blue, ring-color, and white split lettering.</desc>
+  <defs>
+    <clipPath id="fsTop">
+      <rect x="0" y="0" width="180" height="88"/>
+    </clipPath>
+    <clipPath id="fsMiddle">
+      <rect x="0" y="88" width="180" height="6"/>
+    </clipPath>
+    <clipPath id="fsBottom">
+      <rect x="0" y="94" width="180" height="86"/>
+    </clipPath>
+    <style>
+      .tile { fill: #20272b; stroke: rgba(242, 247, 245, 0.14); }
+      .ring { fill: none; stroke: rgba(143, 214, 255, 0.42); stroke-width: 6; }
+      .tick { fill: #2f9bff; }
+      .letters {
+        font-family: "Archivo", "Arial Narrow", system-ui, sans-serif;
+        font-size: 65.6px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+      .top { fill: #2f9bff; }
+      .middle { fill: rgba(143, 214, 255, 0.42); }
+      .bottom { fill: #f2f7f5; }
+    </style>
+  </defs>
+  <rect class="tile" x="12" y="12" width="156" height="156" rx="30"/>
+  <circle class="ring" cx="90" cy="90" r="54"/>
+  <text class="letters top" x="90" y="96" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsTop)">FS</text>
+  <text class="letters middle" x="90" y="96" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsMiddle)">FS</text>
+  <text class="letters bottom" x="90" y="96" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsBottom)">FS</text>
+  <path class="tick" d="M86 29h8v24h-8zM86 127h8v24h-8z"/>
+</svg>
