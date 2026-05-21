@@ -7,7 +7,7 @@ const IMG = {
 
 const APP_MODE = document.body.dataset.mode === 'prototype' ? 'prototype' : 'app';
 const IS_PROTOTYPE = APP_MODE === 'prototype';
-const STORAGE_KEY = `flatstixs-${APP_MODE}-v1`;
+const STORAGE_KEY = `flatstiks-${APP_MODE}-v1`;
 
 const prototypeSeed = {
   onboarded: false,
@@ -170,7 +170,7 @@ function updateNav() {
 function topbar(title, showSearch = true) {
   return `
     <header class="topbar">
-      <div><p class="brand-mark">FlatStixs</p><h2>${title}</h2></div>
+      <div><p class="brand-mark">FlatStiks</p><h2>${title}</h2></div>
       ${showSearch ? '<button class="ghost" data-route="search">Search</button>' : '<span></span>'}
       <button class="avatar" data-action="account">${state.profile.initials || 'KD'}</button>
     </header>
@@ -185,7 +185,7 @@ function renderLanding() {
   return `
     <section class="screen landing">
       <div>
-        <p class="brand-mark">FlatStixs</p>
+        <p class="brand-mark">FlatStiks</p>
         <div class="hero-word"><h1>Show. Trade. Collect.</h1></div>
         <p class="muted">A mobile-first social platform for putter collectors. Build your collection, follow other collectors, and discover the next flatstick you cannot stop thinking about.</p>
       </div>
@@ -208,9 +208,9 @@ function renderLanding() {
 function renderCreate() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="landing">Back</button><p class="brand-mark">FlatStixs</p></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="landing">Back</button><p class="brand-mark">FlatStiks</p></div>
       <h1>Create your collector profile.</h1>
-      <p class="muted">Create your FlatStixs profile. For now this saves on this device; Supabase will make it real across devices later.</p>
+      <p class="muted">Create your FlatStiks profile. For now this saves on this device; Supabase will make it real across devices later.</p>
       <form class="card module form-grid" data-form="create-account" autocomplete="on">
         <label>Name<input name="name" value="${state.profile.name}" placeholder="Your name" autocomplete="name" /></label>
         <label>Handle<input name="handle" value="${state.profile.handle}" placeholder="@yourhandle" autocomplete="username" /></label>
@@ -224,9 +224,9 @@ function renderCreate() {
 function renderSetup() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="create">Back</button><p class="brand-mark">FlatStixs</p></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="create">Back</button><p class="brand-mark">FlatStiks</p></div>
       <h1>Set up your collection vibe.</h1>
-      <p class="muted">These details help FlatStixs shape your Home feed and suggested collectors.</p>
+      <p class="muted">These details help FlatStiks shape your Home feed and suggested collectors.</p>
       <form class="card module form-grid" data-form="setup-profile">
         <label>Collector Type
           <select name="collectorType">
@@ -239,7 +239,7 @@ function renderSetup() {
         <label>Account Privacy
           <select name="privacy">${optionList(['Public', 'Private'], state.profile.privacy)}</select>
         </label>
-        <button class="btn block" type="submit">Enter FlatStixs</button>
+        <button class="btn block" type="submit">Enter FlatStiks</button>
       </form>
     </section>
   `;
@@ -313,10 +313,10 @@ function renderSearch() {
   return `
     <section class="screen">
       ${topbar('Search', false)}
-      <section class="card module"><p class="mini-label blue">Search</p><input value="Scotty Newport" aria-label="Search FlatStixs" /></section>
+      <section class="card module"><p class="mini-label blue">Search</p><input value="Scotty Newport" aria-label="Search FlatStiks" /></section>
       <div class="filter-rail"><button class="active">All</button><button>Putters</button><button>Collectors</button><button>Brands</button><button>Trade</button><button>Sale</button></div>
       <section class="card module"><p class="mini-label blue">Best Matches</p><h3>Most relevant results</h3>${rows.slice(0,3).map(resultRow).join('')}</section>
-      <section class="card module"><p class="mini-label blue">All Results</p><h3>More from FlatStixs</h3>${rows.map(resultRow).join('')}</section>
+      <section class="card module"><p class="mini-label blue">All Results</p><h3>More from FlatStiks</h3>${rows.map(resultRow).join('')}</section>
     </section>
   `;
 }
@@ -568,7 +568,7 @@ document.addEventListener('click', (event) => {
   if (action === 'reset-app') {
     localStorage.removeItem(STORAGE_KEY);
     Object.assign(state, structuredClone(seed));
-    showToast('Local FlatStixs data reset.');
+    showToast('Local FlatStiks data reset.');
     render();
   }
 });
@@ -588,7 +588,7 @@ document.addEventListener('submit', (event) => {
     const data = Object.fromEntries(new FormData(form));
     Object.assign(state.profile, data);
     state.onboarded = true;
-    showToast('Profile saved. Welcome to FlatStixs.');
+    showToast('Profile saved. Welcome to FlatStiks.');
     setRoute('home');
   }
   if (form.dataset.form === 'add-putter') {
