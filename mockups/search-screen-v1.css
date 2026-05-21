@@ -1,0 +1,126 @@
+.search-v1-header h1 { max-width: 900px; }
+.search-v1-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(330px, 410px) minmax(280px, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.phone-column { display: grid; justify-items: center; }
+.search-v1-phone { min-height: 890px; }
+.search-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+}
+.account-avatar { border: 0; padding: 0; }
+.search-input-card,
+.results-section,
+.result-card,
+.spec-panel {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(242,247,245,.13);
+  background: rgba(70,81,88,.64);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.search-input-card { margin: 1rem 0 .75rem; padding: .85rem; }
+.search-input-card label {
+  display: block;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 800;
+  margin-bottom: .55rem;
+}
+.fake-input {
+  padding: .9rem;
+  border-radius: 16px;
+  background: rgba(37,44,48,.8);
+  border: 1px solid rgba(47,155,255,.26);
+  color: var(--text);
+  font-weight: 800;
+}
+.filter-rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: .45rem;
+  overflow-x: auto;
+  margin-bottom: .75rem;
+}
+.filter-rail button {
+  flex: 0 0 auto;
+  background: rgba(242,247,245,.1);
+  color: var(--muted);
+  border: 1px solid rgba(242,247,245,.13);
+}
+.filter-rail button.active { background: var(--blue); color: #06131f; }
+.results-section { padding: .85rem; margin-bottom: 4.7rem; }
+.text-button {
+  background: rgba(242,247,245,.1);
+  color: var(--text);
+  border: 1px solid rgba(242,247,245,.16);
+  padding: .55rem .65rem;
+}
+.result-card {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem;
+  margin-top: .7rem;
+  background: rgba(48,57,62,.76);
+}
+.result-card strong,
+.result-card span { display: block; }
+.result-card strong { margin: .25rem 0 .2rem; line-height: 1.1; }
+.result-card span { color: var(--muted); font-size: .76rem; }
+.result-photo,
+.brand-mark {
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  border: 1px dashed rgba(242,247,245,.18);
+  background: linear-gradient(145deg, rgba(143,214,255,.1), rgba(47,155,255,.08)), var(--graphite-700);
+  color: rgba(242,247,245,.42);
+  font: 800 .62rem/1 "Chivo Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.brand-mark {
+  border-style: solid;
+  color: var(--blue-soft);
+  font-size: 1rem;
+}
+.result-tags { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .45rem; }
+.result-tags em {
+  padding: .38rem .45rem;
+  border-radius: 999px;
+  background: rgba(47,155,255,.14);
+  color: var(--blue-soft);
+  font-size: .62rem;
+  font-style: normal;
+  font-weight: 900;
+}
+.spec-panel { padding: clamp(1.2rem, 3vw, 2rem); background: rgba(37,44,48,.55); border-radius: 34px; }
+.spec-panel h2 { font-size: clamp(2rem, 4vw, 4rem); }
+.spec-panel section { margin-top: 1.2rem; }
+.spec-panel section h3 { margin-bottom: .4rem; }
+.spec-panel p,
+.spec-panel li { color: var(--muted); line-height: 1.45; }
+.spec-panel ul { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+@media (max-width: 900px) {
+  .search-v1-layout { grid-template-columns: 1fr; }
+  .spec-panel { order: -1; }
+}
+.best-matches { margin-bottom: .75rem; }
+.all-results { margin-bottom: 4.7rem; }
+.results-section.best-matches { margin-bottom: .75rem; }
+.results-section.best-matches + .results-section.all-results { margin-top: 0; }

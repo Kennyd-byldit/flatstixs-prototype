@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Collector Profile v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="collector-profile-v1.css" />
+</head>
+<body>
+  <header class="page-header profile-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Collector Profile is the public social identity.</h1>
+      <p>This screen shows who a collector is, what they collect, whether you can follow or message them, and which public/followers-visible putters they choose to show.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="home-screen-v1.html">Home v1</a>
+      <a href="collection-screen-v1.html">Collection v1</a>
+    </nav>
+  </header>
+
+  <main class="profile-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Collector Profile v1</p>
+      <div class="phone profile-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="profile-top">
+          <button class="icon-button">Back</button>
+          <button class="icon-button">Share</button>
+        </header>
+
+        <section class="profile-hero-card">
+          <div class="avatar hero-avatar">RC</div>
+          <p class="mini-label blue">@ROLLCOLLECTOR</p>
+          <h2>Ryan Cole</h2>
+          <p>Scotty blades, old Ping Ansers, and anything with honest face milling.</p>
+          <div class="brand-row"><span>Scotty</span><span>Ping</span><span>LAB</span></div>
+          <div class="profile-stats">
+            <div><strong>38</strong><span>Putters</span></div>
+            <div><strong>1.8K</strong><span>Followers</span></div>
+            <div><strong>12</strong><span>Trades</span></div>
+          </div>
+          <div class="profile-actions"><button class="primary-button">Follow</button><button class="secondary-button">Message</button></div>
+        </section>
+
+        <section class="trust-strip">
+          <div><strong>Public</strong><span>Profile</span></div>
+          <div><strong>5</strong><span>Open Trade</span></div>
+          <div><strong>2</strong><span>For Sale</span></div>
+        </section>
+
+        <div class="profile-tabs">
+          <button class="active">Collection</button>
+          <button>Trade</button>
+          <button>Posts</button>
+          <button>Wishlist</button>
+        </div>
+
+        <section class="featured-profile-card">
+          <div class="profile-photo"><img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Newport 2" /></div>
+          <div>
+            <p class="mini-label blue">Featured Putter</p>
+            <h3>Studio Style Newport 2</h3>
+            <span>Open to Trade · Public</span>
+          </div>
+          <span class="badge">View</span>
+        </section>
+
+        <section class="profile-grid">
+          <article><div class="grid-photo"><img src="https://www.scottycameron.com/media/uhoop0kj/2025studiostyle_newport2_face.jpg" alt="Newport 2 face" /></div><strong>Newport 2</strong><span>Showcase</span></article>
+          <article><div class="grid-photo dark-photo">Photo</div><strong>Ping Anser</strong><span>Trade</span></article>
+          <article><div class="grid-photo dark-photo">Photo</div><strong>BB1 Copper</strong><span>Sale</span></article>
+          <article><div class="grid-photo dark-photo">Photo</div><strong>DF3</strong><span>Showcase</span></article>
+        </section>
+
+        <nav class="bottom-nav"><span>Home</span><span>Search</span><span class="add">Add</span><span>Inbox</span><span>Collection</span></nav>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Collector Profile v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Collector Profile is the social identity page for another user. It helps people decide whether to follow, message, trust, or explore a collection.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Profile identity: avatar, handle, name, bio.</li>
+          <li>Favorite brand tags.</li>
+          <li>Stats: putters, followers, trades.</li>
+          <li>Follow and message actions.</li>
+          <li>Visibility/trust summary.</li>
+          <li>Tabs for Collection, Trade, Posts, Wishlist.</li>
+          <li>Featured putter and collection grid.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Follow collector.</li>
+          <li>Message collector.</li>
+          <li>Open a putter detail page.</li>
+          <li>Filter visible putters by collection/trade/sale/post context.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Privacy Rules</h3>
+        <ul>
+          <li>Public profiles can be followed instantly.</li>
+          <li>Private profiles show a limited preview and require follow approval.</li>
+          <li>Private putters never appear on another user's profile view.</li>
+          <li>Followers-only putters show only to approved followers.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

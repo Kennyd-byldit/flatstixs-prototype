@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Account Privacy v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="account-privacy-v1.css" />
+</head>
+<body>
+  <header class="page-header account-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Account settings protect identity, privacy, and trust.</h1>
+      <p>This screen opens from the top-right avatar. It gives users a clear place to edit their profile, control collection visibility, manage notifications, and prepare for future payment/trade features.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="home-screen-v1.html">Home v1</a>
+      <a href="collection-screen-v1.html">Collection v1</a>
+    </nav>
+  </header>
+
+  <main class="account-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Account / Privacy v1</p>
+      <div class="phone account-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="account-top">
+          <button class="icon-button">Back</button>
+          <div>
+            <p class="mini-label">ACCOUNT</p>
+            <h2>Settings</h2>
+          </div>
+          <button class="icon-button">Done</button>
+        </header>
+
+        <section class="profile-card-settings">
+          <div class="avatar hero-avatar">KD</div>
+          <div>
+            <p class="mini-label blue">@KENNYROLLS</p>
+            <h3>Kenny D.</h3>
+            <span>Putter collector · San Diego, CA</span>
+          </div>
+          <button class="text-button">Edit</button>
+        </section>
+
+        <section class="settings-section">
+          <p class="mini-label blue">Profile</p>
+          <label><span>Profile photo</span><strong>Edit</strong></label>
+          <label><span>Bio</span><strong>Scotty blades and LAB builds.</strong></label>
+          <label><span>Collector type</span><strong>Putter collector</strong></label>
+          <label><span>Favorite brands</span><strong>Scotty, Ping, LAB</strong></label>
+          <label><span>Location</span><strong>San Diego, CA</strong></label>
+        </section>
+
+        <section class="settings-section">
+          <p class="mini-label blue">Privacy</p>
+          <div class="segmented-setting"><span>Account visibility</span><div><button class="active">Public</button><button>Private</button></div></div>
+          <div class="segmented-setting"><span>Default putter visibility</span><div><button class="active">Public</button><button>Followers</button><button>Private</button></div></div>
+          <label><span>Follow requests</span><strong>Off for public account</strong></label>
+          <label><span>Show estimated values</span><strong>Only me</strong></label>
+        </section>
+
+        <section class="settings-section compact-settings">
+          <p class="mini-label blue">Notifications</p>
+          <label><span>Messages</span><strong>On</strong></label>
+          <label><span>Comments + likes</span><strong>On</strong></label>
+          <label><span>Trade interest</span><strong>On</strong></label>
+        </section>
+
+        <section class="settings-section compact-settings last-section">
+          <p class="mini-label blue">Account + Payments</p>
+          <label><span>Email</span><strong>kenny@email.com</strong></label>
+          <label><span>Password</span><strong>Change</strong></label>
+          <label><span>Payment info</span><strong>Not added</strong></label>
+          <label><span>Blocked users</span><strong>0</strong></label>
+        </section>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Account / Privacy v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Account settings let users manage identity, privacy, communication, and future transaction readiness from one avatar-accessed menu.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Profile summary.</li>
+          <li>Editable profile fields.</li>
+          <li>Account visibility control.</li>
+          <li>Default putter visibility control.</li>
+          <li>Notification settings.</li>
+          <li>Account and payment placeholders.</li>
+          <li>Blocked users / safety access.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Privacy Rules</h3>
+        <ul>
+          <li>Public accounts can be followed immediately.</li>
+          <li>Private accounts require follow approval.</li>
+          <li>Default putter visibility can be Public, Followers Only, or Private.</li>
+          <li>Serial numbers, purchase price, acquisition notes, and private notes are hidden by default.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Input Rules</h3>
+        <ul>
+          <li>Favorite brands should use searchable multi-select.</li>
+          <li>Collector type should use dropdown or multi-select.</li>
+          <li>Privacy should use segmented controls.</li>
+          <li>Notifications should use toggles.</li>
+          <li>Payment info is placeholder-only for MVP unless transactions are added.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Collection Screen v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="collection-screen-v1.css" />
+</head>
+<body>
+  <header class="page-header collection-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Collection is the user's putter home base.</h1>
+      <p>This screen is where a collector manages owned putters, filters by status, checks visibility, and opens putter detail or edit flows.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="add-putter-v1.html">Add Putter v1</a>
+      <a href="putter-detail-v1.html">Putter Detail v1</a>
+    </nav>
+  </header>
+
+  <main class="collection-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Collection Screen v1</p>
+      <div class="phone collection-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="collection-top">
+          <div>
+            <p class="mini-label">KENNY'S COLLECTION</p>
+            <h2>24 Putters</h2>
+          </div>
+          <button class="text-button">Add</button>
+          <button class="avatar account-avatar" aria-label="Open account menu">KD</button>
+        </header>
+
+        <section class="summary-card">
+          <div>
+            <p class="mini-label blue">Collection Summary</p>
+            <h3>12 showcase · 5 trade · 2 sale</h3>
+            <p>5 private items are hidden from public profile and Search.</p>
+          </div>
+          <div class="summary-meter"><i></i></div>
+        </section>
+
+        <div class="collection-tabs">
+          <button class="active">All</button>
+          <button>Showcase</button>
+          <button>Trade</button>
+          <button>Sale</button>
+          <button>Private</button>
+        </div>
+
+        <section class="collection-toolbar">
+          <button class="text-button">Sort: Recent</button>
+          <button class="text-button">View: Grid</button>
+        </section>
+
+        <section class="collection-grid-v1">
+          <article class="putter-tile featured-tile">
+            <div class="tile-photo"><img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Newport 2" /></div>
+            <div class="tile-copy">
+              <strong>Studio Style Newport 2</strong>
+              <span>Showcase only · Public</span>
+            </div>
+            <span class="badge">View</span>
+          </article>
+
+          <article class="putter-tile">
+            <div class="tile-photo dark-photo">Photo</div>
+            <div class="tile-copy">
+              <strong>Ping Anser 85029</strong>
+              <span>Open to Trade · Followers</span>
+            </div>
+            <span class="badge">Trade</span>
+          </article>
+
+          <article class="putter-tile">
+            <div class="tile-photo dark-photo">Photo</div>
+            <div class="tile-copy">
+              <strong>Bettinardi BB1</strong>
+              <span>Private · Owner only</span>
+            </div>
+            <span class="private-badge">Private</span>
+          </article>
+
+          <article class="putter-tile add-tile">
+            <div class="plus-mark">+</div>
+            <div class="tile-copy">
+              <strong>Add another putter</strong>
+              <span>Keep building your collection.</span>
+            </div>
+          </article>
+        </section>
+
+        <nav class="bottom-nav"><span>Home</span><span>Search</span><span class="add">Add</span><span>Inbox</span><span class="active">Collection</span></nav>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Collection v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Collection is the user's owned putter hub. It should feel organized, personal, and valuable.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Collection header with count and avatar/account access.</li>
+          <li>Collection summary with status breakdown.</li>
+          <li>Status filters: All, Showcase, Trade, Sale, Private.</li>
+          <li>Sort/view controls.</li>
+          <li>Putter grid/list with visibility and status labels.</li>
+          <li>Add another putter tile.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Open Putter Detail.</li>
+          <li>Add another putter.</li>
+          <li>Filter collection by status.</li>
+          <li>Sort by recent, brand, model, or status.</li>
+          <li>Open account/settings through avatar.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Privacy Rules</h3>
+        <ul>
+          <li>Private putters are visible only to the owner.</li>
+          <li>Followers-only putters appear only to approved followers.</li>
+          <li>Public putters may appear on profile, Home, and Search.</li>
+          <li>Sensitive fields remain hidden from public views.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

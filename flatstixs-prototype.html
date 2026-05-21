@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Prototype Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --text:#f2f7f5; --muted:rgba(242,247,245,.68); --faint:rgba(242,247,245,.13); --blue:#2f9bff; --blue-soft:#8fd6ff; --g900:#252c30; --g800:#30393e; --g700:#3a454b; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; color:var(--text); background: radial-gradient(circle at 12% 0%, rgba(47,155,255,.18), transparent 24rem), radial-gradient(circle at 88% 12%, rgba(143,214,255,.12), transparent 26rem), linear-gradient(135deg,#2d363b,#465158 48%,#20272b); font-family:"Spline Sans",sans-serif; }
+    .top-nav { position: sticky; top: 0; z-index: 10; display:flex; gap:.6rem; overflow-x:auto; padding:.85rem 1rem; background:rgba(37,44,48,.88); border-bottom:1px solid var(--faint); backdrop-filter: blur(14px); }
+    .top-nav a { flex:0 0 auto; color:var(--text); text-decoration:none; padding:.65rem .82rem; border:1px solid var(--faint); border-radius:999px; background:rgba(242,247,245,.08); font-size:.78rem; font-weight:900; }
+    .hero { max-width:1440px; margin:0 auto; padding:3rem 1.2rem 1.5rem; }
+    .eyebrow { margin:0; font:800 .68rem/1 "Chivo Mono",monospace; letter-spacing:.13em; text-transform:uppercase; color:var(--blue-soft); }
+    h1 { max-width:920px; margin:.25rem 0 .7rem; font-size:clamp(2.6rem,6.8vw,5.8rem); line-height:.84; letter-spacing:-.08em; }
+    .hero p:not(.eyebrow), .section-head p { max-width:780px; color:var(--muted); line-height:1.5; }
+    .hub-section { max-width:1440px; margin:0 auto; padding:1rem 1.2rem 3rem; scroll-margin-top:72px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+    .section-head h2 { margin:.2rem 0 .4rem; font-size:clamp(2rem,4vw,4rem); line-height:.9; letter-spacing:-.07em; }
+    .open-link { color:var(--text); text-decoration:none; padding:.75rem .9rem; border-radius:999px; border:1px solid rgba(47,155,255,.35); background:rgba(47,155,255,.14); font-weight:900; font-size:.8rem; }
+    .embed-card { overflow:hidden; border:1px solid var(--faint); border-radius:30px; background:rgba(37,44,48,.64); box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 70px rgba(7,10,12,.16); }
+    iframe { width:100%; height:760px; border:0; display:block; background:transparent; }
+    #demo iframe { height:900px; }
+    #overview iframe { height:920px; }
+    #flow iframe { height:980px; }
+    .grid-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.8rem; }
+    .doc-card { min-height:130px; display:flex; flex-direction:column; justify-content:space-between; gap:.8rem; padding:1rem; color:var(--text); text-decoration:none; border:1px solid var(--faint); border-radius:24px; background:rgba(70,81,88,.64); }
+    .doc-card span { color:var(--blue-soft); font:800 .65rem/1 "Chivo Mono",monospace; letter-spacing:.11em; text-transform:uppercase; }
+    .doc-card strong { font-size:1.05rem; line-height:1.15; }
+    .doc-card em { color:var(--muted); font-size:.75rem; font-style:normal; }
+    @media (max-width:820px) { .section-head { align-items:flex-start; flex-direction:column; } iframe { height:720px; } }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Prototype sections">
+    <a href="#overview">Overview</a>
+    <a href="#flow">Flow Map</a>
+    <a href="#demo">Clickable Demo</a>
+    <a href="#home">Home</a>
+    <a href="#search">Search</a>
+    <a href="#putter-detail">Putter Detail</a>
+    <a href="#add-putter">Add Putter</a>
+    <a href="#collection">Collection</a>
+    <a href="#collector-profile">Collector Profile</a>
+    <a href="#inbox">Inbox</a>
+    <a href="#account">Account</a>
+    <a href="#edit-putter">Edit Putter</a>
+    <a href="#docs">Docs</a>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">FlatStixs Prototype Hub</p>
+    <h1>One page for the full working prototype.</h1>
+    <p>Keep this page open. Future prototype updates can point here, and the sections below collect the current overview, flow map, clickable demo, official MVP screens, and project docs.</p>
+  </header>
+
+  <section class="hub-section" id="overview"><div class="section-head"><div><p class="eyebrow">Overview</p><h2>Screen Overview</h2><p>Grouped view of the current MVP screen set.</p></div><a class="open-link" href="mockups/mvp-screen-overview-v2.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/mvp-screen-overview-v2.html"></iframe></div></section>
+  <section class="hub-section" id="flow"><div class="section-head"><div><p class="eyebrow">Flow Map</p><h2>MVP Flow Map</h2><p>Primary paths and secondary paths across the MVP.</p></div><a class="open-link" href="mockups/mvp-flow-map.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/mvp-flow-map.html"></iframe></div></section>
+  <section class="hub-section" id="demo"><div class="section-head"><div><p class="eyebrow">Demo</p><h2>Clickable Demo</h2><p>Static interactive mobile-web demo with routes and sample data.</p></div><a class="open-link" href="demo/index.html">Open Full Page</a></div><div class="embed-card"><iframe src="demo/index.html"></iframe></div></section>
+  <section class="hub-section" id="home"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Home v1</h2></div><a class="open-link" href="mockups/home-screen-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/home-screen-v1.html"></iframe></div></section>
+  <section class="hub-section" id="search"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Search v1</h2></div><a class="open-link" href="mockups/search-screen-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/search-screen-v1.html"></iframe></div></section>
+  <section class="hub-section" id="putter-detail"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Putter Detail v1</h2></div><a class="open-link" href="mockups/putter-detail-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/putter-detail-v1.html"></iframe></div></section>
+  <section class="hub-section" id="add-putter"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Add Putter v1</h2></div><a class="open-link" href="mockups/add-putter-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/add-putter-v1.html"></iframe></div></section>
+  <section class="hub-section" id="collection"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Collection v1</h2></div><a class="open-link" href="mockups/collection-screen-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/collection-screen-v1.html"></iframe></div></section>
+  <section class="hub-section" id="collector-profile"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Collector Profile v1</h2></div><a class="open-link" href="mockups/collector-profile-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/collector-profile-v1.html"></iframe></div></section>
+  <section class="hub-section" id="inbox"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Inbox / Conversation v1</h2></div><a class="open-link" href="mockups/inbox-conversation-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/inbox-conversation-v1.html"></iframe></div></section>
+  <section class="hub-section" id="account"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Account / Privacy v1</h2></div><a class="open-link" href="mockups/account-privacy-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/account-privacy-v1.html"></iframe></div></section>
+  <section class="hub-section" id="edit-putter"><div class="section-head"><div><p class="eyebrow">Screen</p><h2>Edit Putter v1</h2></div><a class="open-link" href="mockups/edit-putter-v1.html">Open Full Page</a></div><div class="embed-card"><iframe src="mockups/edit-putter-v1.html"></iframe></div></section>
+
+  <section class="hub-section" id="docs">
+    <div class="section-head"><div><p class="eyebrow">Docs</p><h2>Project Docs</h2><p>Reference documents created during product planning.</p></div></div>
+    <div class="grid-links">
+      <a class="doc-card" href="flatstixs-product-brief.md"><span>Doc</span><strong>Product Brief</strong><em>Positioning, features, roadmap, privacy, Add Putter inputs</em></a>
+      <a class="doc-card" href="flatstixs-app-map.md"><span>Doc</span><strong>App Map</strong><em>Navigation, screen list, flows, privacy/input rules</em></a>
+      <a class="doc-card" href="flatstixs-design-direction.md"><span>Doc</span><strong>Design Direction</strong><em>Gear Lab style, colors, components, input rules</em></a>
+    </div>
+  </section>
+</body>
+</html>

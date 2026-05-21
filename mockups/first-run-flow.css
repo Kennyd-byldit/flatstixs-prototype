@@ -1,0 +1,103 @@
+.flow-header h1 { max-width: 930px; }
+.flow-track {
+  max-width: none;
+  padding: 1rem 1.2rem 5rem;
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.flow-step {
+  flex: 0 0 min(382px, calc(100vw - 2.4rem));
+  scroll-snap-align: start;
+}
+.step-kicker {
+  margin: 0 0 .35rem;
+  color: rgba(242,247,245,.52);
+  font: 800 .68rem/1 "Chivo Mono", monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.helper-copy {
+  margin: 1rem 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: .9rem;
+}
+.form-phone .app-top { align-items: flex-start; }
+.roomy { margin-top: 1rem; gap: .7rem; }
+.notice-card,
+.profile-setup-card,
+.success-card {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(242,247,245,.13);
+  background: rgba(70,81,88,.64);
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.notice-card { margin-top: 1rem; }
+.notice-card p,
+.success-card p,
+.center-prompt p {
+  color: var(--muted);
+  line-height: 1.42;
+  font-size: .88rem;
+}
+.profile-setup-card {
+  margin: 1rem 0;
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+}
+.center-prompt {
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .85rem;
+  position: relative;
+  z-index: 1;
+}
+.center-prompt h2,
+.success-card h2 { font-size: 2.65rem; }
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  border: 1px dashed rgba(242,247,245,.18);
+  background: linear-gradient(145deg, rgba(143,214,255,.1), rgba(47,155,255,.08)), var(--graphite-700);
+  color: rgba(242,247,245,.42);
+  font: 800 .72rem/1 "Chivo Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.large-photo { height: 210px; }
+.wide-photo { height: 190px; margin: 1rem 0; }
+.tiny-photo { width: 58px; height: 48px; flex: 0 0 auto; border-radius: 14px; font-size: .52rem; }
+.success-phone { display: flex; flex-direction: column; }
+.success-card { margin-top: 4.5rem; }
+.success-card .secondary,
+.center-prompt .secondary { width: 100%; padding: 1rem; }
+@media (max-width: 650px) {
+  .flow-track { padding-inline: 1rem; }
+}
+.profile-fields { gap: .55rem; }
+.profile-fields label { padding: .78rem .85rem; }
+.compact-flow .phone { min-height: 768px; }
+.single-item-grid { grid-template-columns: 1fr 1fr; }
+.collection-photo { height: 82px; margin-bottom: .6rem; border-radius: 16px; }
+.add-card {
+  min-height: 150px;
+  padding: .9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 24px;
+  border: 1px dashed rgba(47,155,255,.34);
+  background: rgba(47,155,255,.08);
+  position: relative;
+  z-index: 1;
+}
+.add-card span { color: var(--muted); font-size: .78rem; margin-top: .35rem; }

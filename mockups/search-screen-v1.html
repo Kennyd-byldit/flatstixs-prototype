@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Search Screen v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="search-screen-v1.css" />
+</head>
+<body>
+  <header class="page-header search-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Search is intentional collector discovery.</h1>
+      <p>Search lets users find putters, collectors, brands, trade opportunities, and sale listings without turning the app into a generic marketplace.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="home-screen-v1.html">Home v1</a>
+      <a href="first-run-flow.html">First Run Flow</a>
+    </nav>
+  </header>
+
+  <main class="search-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Search Screen v1</p>
+      <div class="phone search-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="search-top">
+          <div>
+            <p class="mini-label">FLATSTIXS</p>
+            <h2>Search</h2>
+          </div>
+          <button class="avatar account-avatar" aria-label="Open account menu">KD</button>
+        </header>
+
+        <section class="search-input-card">
+          <label for="search-input">Search putters, collectors, brands</label>
+          <div class="fake-input" id="search-input">Scotty Newport</div>
+        </section>
+
+        <div class="filter-rail">
+          <button class="active">All</button>
+          <button>Putters</button>
+          <button>Collectors</button>
+          <button>Brands</button>
+          <button>Open to Trade</button>
+          <button>For Sale</button>
+        </div>
+
+        <section class="results-section best-matches">
+          <div class="section-row">
+            <div>
+              <p class="mini-label blue">Best Matches</p>
+              <h3>Most relevant results</h3>
+            </div>
+            <button class="text-button">Filter</button>
+          </div>
+
+          <article class="result-card putter-result">
+            <div class="result-photo">Photo</div>
+            <div>
+              <p class="mini-label blue">PUTTER</p>
+              <strong>Studio Style Newport 2</strong>
+              <span>Scotty Cameron · 34 in · RH</span>
+              <div class="result-tags"><em>Open to Trade</em><em>Good+</em></div>
+            </div>
+          </article>
+
+          <article class="result-card collector-result">
+            <div class="avatar small">RC</div>
+            <div>
+              <p class="mini-label blue">COLLECTOR</p>
+              <strong>@rollcollector</strong>
+              <span>38 putters · Scotty + Ping</span>
+              <div class="result-tags"><em>Follow</em><em>12 trades</em></div>
+            </div>
+          </article>
+
+          <article class="result-card brand-result">
+            <div class="brand-mark">SC</div>
+            <div>
+              <p class="mini-label blue">BRAND</p>
+              <strong>Scotty Cameron</strong>
+              <span>842 putters · 126 open to trade</span>
+              <div class="result-tags"><em>View brand</em><em>Trending</em></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="results-section all-results">
+          <div class="section-row">
+            <div>
+              <p class="mini-label blue">All Results</p>
+              <h3>More from FlatStixs</h3>
+            </div>
+          </div>
+
+          <article class="result-card putter-result">
+            <div class="result-photo">Photo</div>
+            <div>
+              <p class="mini-label blue">PUTTER</p>
+              <strong>Select Newport 2</strong>
+              <span>Scotty Cameron · For sale · $385</span>
+              <div class="result-tags"><em>For Sale</em><em>RH</em></div>
+            </div>
+          </article>
+
+          <article class="result-card collector-result">
+            <div class="avatar small">LH</div>
+            <div>
+              <p class="mini-label blue">COLLECTOR</p>
+              <strong>@leftyroll</strong>
+              <span>Left-handed Scotty + Ping collector</span>
+              <div class="result-tags"><em>Follow</em><em>24 putters</em></div>
+            </div>
+          </article>
+
+          <article class="result-card brand-result">
+            <div class="brand-mark">NP</div>
+            <div>
+              <p class="mini-label blue">MODEL</p>
+              <strong>Newport Series</strong>
+              <span>142 public putters · 19 open to trade</span>
+              <div class="result-tags"><em>View models</em><em>Popular</em></div>
+            </div>
+          </article>
+        </section>
+
+        <nav class="bottom-nav"><span>Home</span><span class="active">Search</span><span class="add">Add</span><span>Inbox</span><span>Collection</span></nav>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Search v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Search helps collectors intentionally find putters, brands, other collectors, trade opportunities, and sale listings.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Search input for putters, collectors, and brands.</li>
+          <li>Filter rail for major result types.</li>
+          <li>Best Matches section for highest-confidence results.</li>
+          <li>All Results section for the longer scroll.</li>
+          <li>Mixed results: putter, collector, brand, and model cards.</li>
+          <li>Persistent bottom navigation.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Search by keyword, brand, model, or collector.</li>
+          <li>Filter by putters, collectors, brands, trade, or sale.</li>
+          <li>Open a putter detail page.</li>
+          <li>Open a collector profile.</li>
+          <li>Open a brand page.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Content Rules</h3>
+        <ul>
+          <li>Search should feel like collector discovery, not generic shopping.</li>
+          <li>Trade/sale status should be visible but not overpower the social feel.</li>
+          <li>Private accounts and private putters should not appear unless the viewer has access.</li>
+          <li>Brand/model search should become stronger as the putter database grows.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
