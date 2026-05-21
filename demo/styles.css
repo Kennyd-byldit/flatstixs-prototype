@@ -135,3 +135,8 @@ label { display: grid; gap: .36rem; color: var(--muted); font-size: .72rem; font
 .landing-actions { width: 100%; margin-top: .35rem; }
 .landing-actions .text-button { background: transparent; border-color: transparent; color: var(--muted); box-shadow: none; }
 .landing-actions .text-button:hover { color: var(--blue-soft); }
+.precision-landing h1 span { display: block; }
+@media (max-width: 390px) {
+  .precision-landing h1 { font-size: clamp(2.7rem, 13vw, 3.5rem); }
+  .landing-logo { width: min(31vw, 118px); }
+}

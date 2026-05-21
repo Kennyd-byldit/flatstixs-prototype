@@ -190,7 +190,7 @@ function renderLanding() {
       <div class="landing-lockup">
         <img class="landing-logo" src="${LOGO_MARK}" alt="FlatStiks mark" />
         <p class="brand-mark">FlatStiks</p>
-        <h1>A Clubhouse for FlatStik Collectors.</h1>
+        <h1><span>A Clubhouse for</span><span>FlatStik Collectors.</span></h1>
         <p class="muted landing-copy">Show off your collection, follow other collectors, and find the next FlatStik for your bag.</p>
       </div>
       <div class="stack landing-actions">
