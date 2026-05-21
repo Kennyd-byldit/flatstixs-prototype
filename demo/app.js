@@ -5,9 +5,11 @@ const IMG = {
   profile: 'https://www.scottycameron.com/media/50hldg4t/2025studiostyle_newport2_pp.jpg'
 };
 
-const STORAGE_KEY = 'flatstixs-working-app-v1';
+const APP_MODE = document.body.dataset.mode === 'prototype' ? 'prototype' : 'app';
+const IS_PROTOTYPE = APP_MODE === 'prototype';
+const STORAGE_KEY = `flatstixs-${APP_MODE}-v1`;
 
-const seed = {
+const prototypeSeed = {
   onboarded: false,
   route: 'landing',
   tab: 'following',
@@ -86,6 +88,27 @@ const seed = {
     }
   ]
 };
+
+const appSeed = {
+  ...structuredClone(prototypeSeed),
+  following: [],
+  profile: {
+    name: '',
+    handle: '',
+    initials: 'FS',
+    email: '',
+    location: '',
+    collectorType: 'Putter Collector',
+    favoriteBrands: '',
+    bio: '',
+    privacy: 'Public',
+    defaultVisibility: 'Public'
+  },
+  myPutters: [],
+  pendingPhoto: ''
+};
+
+const seed = IS_PROTOTYPE ? prototypeSeed : appSeed;
 
 const app = document.querySelector('#app');
 const bottomNav = document.querySelector('#bottomNav');
@@ -176,7 +199,7 @@ function renderLanding() {
       </div>
       <div class="stack">
         <button class="btn block" data-route="create">Create Account</button>
-        <button class="ghost block" data-action="quick-start">Preview App</button>
+        ${IS_PROTOTYPE ? '<button class="ghost block" data-action="quick-start">Explore Prototype</button>' : ''}
       </div>
     </section>
   `;
@@ -187,11 +210,11 @@ function renderCreate() {
     <section class="screen">
       <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="landing">Back</button><p class="brand-mark">FlatStixs</p></div>
       <h1>Create your collector profile.</h1>
-      <p class="muted">This is saved on this device for now. Supabase comes later when we want real accounts across devices.</p>
-      <form class="card module form-grid" data-form="create-account">
-        <label>Name<input name="name" value="${state.profile.name}" autocomplete="name" /></label>
-        <label>Handle<input name="handle" value="${state.profile.handle}" autocomplete="username" /></label>
-        <label>Email<input name="email" value="${state.profile.email}" autocomplete="email" /></label>
+      <p class="muted">Create your FlatStixs profile. For now this saves on this device; Supabase will make it real across devices later.</p>
+      <form class="card module form-grid" data-form="create-account" autocomplete="on">
+        <label>Name<input name="name" value="${state.profile.name}" placeholder="Your name" autocomplete="name" /></label>
+        <label>Handle<input name="handle" value="${state.profile.handle}" placeholder="@yourhandle" autocomplete="username" /></label>
+        <label>Email<input name="email" value="${state.profile.email}" placeholder="you@email.com" autocomplete="email" /></label>
         <button class="btn block" type="submit">Continue</button>
       </form>
     </section>
@@ -210,9 +233,9 @@ function renderSetup() {
             ${optionList(['Putter Collector', 'Scotty Cameron Collector', 'Golf Gear Enthusiast', 'Fitter / Builder', 'Casual Golfer'], state.profile.collectorType)}
           </select>
         </label>
-        <label>Favorite Brands<input name="favoriteBrands" value="${state.profile.favoriteBrands}" /></label>
-        <label>Location<input name="location" value="${state.profile.location}" /></label>
-        <label>Bio<textarea name="bio">${state.profile.bio}</textarea></label>
+        <label>Favorite Brands<input name="favoriteBrands" value="${state.profile.favoriteBrands}" placeholder="Scotty Cameron, Ping, LAB" /></label>
+        <label>Location<input name="location" value="${state.profile.location}" placeholder="City, State" /></label>
+        <label>Bio<textarea name="bio" placeholder="Tell collectors what you collect.">${state.profile.bio}</textarea></label>
         <label>Account Privacy
           <select name="privacy">${optionList(['Public', 'Private'], state.profile.privacy)}</select>
         </label>
@@ -224,6 +247,14 @@ function renderSetup() {
 
 function optionList(options, selected) {
   return options.map((option) => `<option ${option === selected ? 'selected' : ''}>${option}</option>`).join('');
+}
+
+function demoValue(value) {
+  return IS_PROTOTYPE ? value : '';
+}
+
+function demoSelected(value, fallback = '') {
+  return IS_PROTOTYPE ? value : fallback;
 }
 
 function socialCard(putter = state.putters[0], meta = 'Added to collection · 12m') {
@@ -316,16 +347,16 @@ function renderAdd() {
     <section class="screen">
       <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="back-home">Cancel</button><div><p class="mini-label">New Collection Item</p><h2>Add Putter</h2></div><button class="ghost" data-action="draft-putter">Draft</button></div>
       <form data-form="add-putter">
-        <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><button class="text-button" type="button" data-action="photo-soon">Add</button></div>${photo(IMG.hero, 'hero-photo')}<div class="grid"><div class="photo thumb"><img src="${IMG.face}" alt="Putter face" /></div><div class="photo thumb"><img src="${IMG.back}" alt="Putter back" /></div><div class="photo thumb"><img src="${IMG.profile}" alt="Putter profile" /></div><div class="photo dark thumb">Grip</div></div></section>
+        <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><button class="text-button" type="button" data-action="pick-photo">Upload</button></div><input type="file" accept="image/*" capture="environment" data-input="putter-photo" hidden />${photo(state.pendingPhoto || (IS_PROTOTYPE ? IMG.hero : ''), 'hero-photo')}<div class="grid"><div class="photo thumb">${state.pendingPhoto ? `<img src="${state.pendingPhoto}" alt="Uploaded putter" />` : IS_PROTOTYPE ? `<img src="${IMG.face}" alt="Putter face" />` : 'Face'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.back}" alt="Putter back" />` : 'Back'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.profile}" alt="Putter profile" />` : 'Profile'}</div><div class="photo dark thumb">Grip</div></div></section>
         <section class="card module"><p class="mini-label blue">Details</p><div class="form-grid">
-          <label>Brand<select name="brand">${optionList(['Scotty Cameron','Ping','Bettinardi','Odyssey','LAB Golf','TaylorMade','Other'], 'Scotty Cameron')}</select></label>
-          <label>Model<input name="model" value="Studio Style Newport 2" /></label>
-          <label>Length<select name="length">${optionList(['33 in','34 in','35 in','36 in','Other'], '34 in')}</select></label>
+          <label>Brand<select name="brand">${optionList(['Select brand','Scotty Cameron','Ping','Bettinardi','Odyssey','LAB Golf','TaylorMade','Other'], demoSelected('Scotty Cameron', 'Select brand'))}</select></label>
+          <label>Model<input name="model" value="${demoValue('Studio Style Newport 2')}" placeholder="Model name" /></label>
+          <label>Length<select name="length">${optionList(['Select length','33 in','34 in','35 in','36 in','Other'], demoSelected('34 in', 'Select length'))}</select></label>
           <label>Handedness<select name="handedness">${optionList(['Right-handed','Left-handed'], 'Right-handed')}</select></label>
-          <label>Condition<select name="condition">${optionList(['New','Excellent','Very Good','Good+','Gamer','Needs Work'], 'Good+')}</select></label>
+          <label>Condition<select name="condition">${optionList(['Select condition','New','Excellent','Very Good','Good+','Gamer','Needs Work'], demoSelected('Good+', 'Select condition'))}</select></label>
           <label>Status<select name="status">${optionList(['Showcase Only','Open to Trade','For Sale','Private Archive'], 'Showcase Only')}</select></label>
           <label>Visibility<select name="visibility">${optionList(['Public','Followers Only','Private'], state.profile.defaultVisibility)}</select></label>
-          <label>Story / Notes<textarea name="story">Clean gamer with original headcover. Light sole chatter, face milling still sharp.</textarea></label>
+          <label>Story / Notes<textarea name="story" placeholder="Condition notes, story, trade preferences...">${demoValue('Clean gamer with original headcover. Light sole chatter, face milling still sharp.')}</textarea></label>
         </div></section>
         <div class="sticky-actions"><button class="ghost" type="button" data-action="draft-putter">Save Draft</button><button class="btn" type="submit">Add to Collection</button></div>
       </form>
@@ -422,7 +453,7 @@ function renderAccount() {
 }
 
 function firstName() {
-  return (state.profile.name || 'Kenny').split(' ')[0];
+  return (state.profile.name || 'My').split(' ')[0];
 }
 
 function initialsFromName(name) {
@@ -436,16 +467,16 @@ function putterFromForm(form) {
     owner: state.profile.handle,
     ownerName: state.profile.name,
     ownerInitials: state.profile.initials,
-    brand: data.brand,
-    model: data.model,
-    length: data.length,
+    brand: data.brand === 'Select brand' ? 'Unknown Brand' : data.brand,
+    model: data.model || 'Untitled Putter',
+    length: data.length === 'Select length' ? 'Not set' : data.length,
     handedness: data.handedness,
-    condition: data.condition,
+    condition: data.condition === 'Select condition' ? 'Not set' : data.condition,
     status: data.status,
     visibility: data.visibility,
     headcover: 'Included',
-    img: IMG.hero,
-    story: data.story,
+    img: state.pendingPhoto || (IS_PROTOTYPE ? IMG.hero : ''),
+    story: data.story || 'No story added yet.',
     mine: true,
     privateSerial: '',
     purchasePrice: '',
@@ -519,7 +550,7 @@ document.addEventListener('click', (event) => {
     render();
   }
   if (action === 'like') showToast('Liked. Social activity is saved locally for now.');
-  if (action === 'photo-soon') showToast('Photo upload connects when we add real storage.');
+  if (action === 'pick-photo') document.querySelector('[data-input="putter-photo"]')?.click();
   if (action === 'draft-putter') showToast('Draft saved locally.');
   if (action === 'save-putter') showToast('Putter saved.');
   if (action === 'send-message') showToast('Message sent locally.');
@@ -547,8 +578,8 @@ document.addEventListener('submit', (event) => {
   const form = event.target;
   if (form.dataset.form === 'create-account') {
     const data = Object.fromEntries(new FormData(form));
-    state.profile.name = data.name || state.profile.name;
-    state.profile.handle = data.handle?.startsWith('@') ? data.handle : `@${data.handle || 'kennyrolls'}`;
+    state.profile.name = data.name || 'New Collector';
+    state.profile.handle = data.handle?.startsWith('@') ? data.handle : `@${data.handle || 'newcollector'}`;
     state.profile.email = data.email || state.profile.email;
     state.profile.initials = initialsFromName(state.profile.name);
     setRoute('setup');
@@ -564,6 +595,7 @@ document.addEventListener('submit', (event) => {
     const putter = putterFromForm(form);
     state.myPutters.unshift(putter);
     state.selectedPutterId = putter.id;
+    state.pendingPhoto = '';
     showToast(`${putter.model} added to your collection.`);
     setRoute('collection');
   }
@@ -578,3 +610,18 @@ document.addEventListener('submit', (event) => {
 
 if (state.onboarded && ['landing', 'create', 'setup'].includes(state.route)) state.route = 'home';
 render();
+
+
+document.addEventListener('change', (event) => {
+  const input = event.target.closest('[data-input="putter-photo"]');
+  const file = input?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.pendingPhoto = reader.result;
+    saveState();
+    showToast('Photo added locally.');
+    render();
+  };
+  reader.readAsDataURL(file);
+});
