@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-frame">
+    <section class="phone-shell">
+      <div class="status-row"><span>9:41</span><span>82%</span></div>
+      <div id="app"></div>
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button data-route="home" class="active">Home</button>
+        <button data-route="search">Search</button>
+        <button data-route="add" class="add-button">Add</button>
+        <button data-route="inbox">Inbox</button>
+        <button data-route="collection">Collection</button>
+      </nav>
+    </section>
+    <aside class="demo-notes">
+      <p class="eyebrow">FlatStixs clickable demo</p>
+      <h1>Mobile-web prototype</h1>
+      <p>Use the bottom navigation and buttons inside the phone. This is a static demo with sample data, built to test flow and feel before the real app build.</p>
+      <ul>
+        <li>Home has suggested collectors, Following/For You tabs, and social cards.</li>
+        <li>Search opens putters, collectors, brands, and model results.</li>
+        <li>Add Putter simulates creating a putter and routes to Collection.</li>
+        <li>Putter cards route to the Putter Detail screen.</li>
+        <li>The KD avatar opens Account/Settings.</li>
+      </ul>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

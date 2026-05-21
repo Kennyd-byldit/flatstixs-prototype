@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Inbox Conversation v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="inbox-conversation-v1.css" />
+</head>
+<body>
+  <header class="page-header inbox-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Inbox turns interest into collector conversations.</h1>
+      <p>Inbox includes regular messages and putter-linked inquiry threads so trades, questions, and sale conversations stay connected to the item being discussed.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="putter-detail-v1.html">Putter Detail v1</a>
+      <a href="collector-profile-v1.html">Collector Profile v1</a>
+    </nav>
+  </header>
+
+  <main class="inbox-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Inbox v1</p>
+      <div class="phone inbox-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="inbox-top">
+          <div>
+            <p class="mini-label">MESSAGES</p>
+            <h2>Inbox</h2>
+          </div>
+          <button class="text-button">New</button>
+          <button class="avatar account-avatar" aria-label="Open account menu">KD</button>
+        </header>
+
+        <div class="inbox-tabs">
+          <button class="active">All</button>
+          <button>Unread</button>
+          <button>Trade</button>
+          <button>Sale</button>
+        </div>
+
+        <section class="message-list">
+          <article class="message-row active-message">
+            <div class="avatar small">RC</div>
+            <div>
+              <strong>@rollcollector</strong>
+              <span>Would you consider my BB1 plus cash?</span>
+              <small>Linked: Studio Style Newport 2</small>
+            </div>
+            <time>2m</time>
+          </article>
+          <article class="message-row">
+            <div class="avatar small">BT</div>
+            <div><strong>@bettifit</strong><span>Can send sole photos tonight.</span><small>Linked: Bettinardi BB1</small></div>
+            <time>1h</time>
+          </article>
+          <article class="message-row">
+            <div class="avatar small">LH</div>
+            <div><strong>@leftyroll</strong><span>That Anser is still available.</span><small>General message</small></div>
+            <time>4h</time>
+          </article>
+        </section>
+
+        <nav class="bottom-nav"><span>Home</span><span>Search</span><span class="add">Add</span><span class="active">Inbox</span><span>Collection</span></nav>
+      </div>
+    </section>
+
+    <section class="phone-column">
+      <p class="screen-label">Conversation v1</p>
+      <div class="phone conversation-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="conversation-top">
+          <button class="icon-button">Back</button>
+          <div class="conversation-person"><div class="avatar small">RC</div><div><strong>@rollcollector</strong><span>Usually replies fast</span></div></div>
+          <button class="icon-button">View</button>
+        </header>
+
+        <section class="linked-putter-card">
+          <div class="linked-photo"><img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Newport 2" /></div>
+          <div>
+            <p class="mini-label blue">Linked Putter</p>
+            <strong>Studio Style Newport 2</strong>
+            <span>Open to Trade · Public</span>
+          </div>
+        </section>
+
+        <section class="chat-thread">
+          <div class="bubble theirs"><p>Hey Kenny, is your Newport 2 still open to trade?</p><span>2:14 PM</span></div>
+          <div class="bubble mine"><p>Yep, still open. Mostly looking for Bettinardi or older Ping trades.</p><span>2:18 PM</span></div>
+          <div class="bubble theirs"><p>Would you consider my BB1 plus cash?</p><span>2:19 PM</span></div>
+          <div class="bubble mine"><p>Possibly. Can you send face and sole photos?</p><span>2:21 PM</span></div>
+        </section>
+
+        <section class="quick-replies">
+          <button>Send more photos</button>
+          <button>Still available?</button>
+          <button>Open to trade?</button>
+        </section>
+
+        <div class="message-composer">
+          <button class="text-button">+</button>
+          <div>Type message...</div>
+          <button class="primary-button">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Inbox / Conversation v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Inbox supports collector communication, especially putter-linked questions, trade interest, and sale inquiries.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Inbox list with unread and trade/sale filters.</li>
+          <li>Conversation rows showing linked putter context.</li>
+          <li>Conversation header with collector info.</li>
+          <li>Linked putter card inside message thread.</li>
+          <li>Chat thread and message composer.</li>
+          <li>Quick reply prompts for common collector questions.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Open conversation.</li>
+          <li>Open linked putter detail.</li>
+          <li>Open collector profile.</li>
+          <li>Send message.</li>
+          <li>Attach/send photos later.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Safety Rules</h3>
+        <ul>
+          <li>Users need block/report controls from conversation settings.</li>
+          <li>Payment/escrow should not be implied in MVP messaging.</li>
+          <li>Trade/sale messages should keep putter context visible to reduce confusion.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

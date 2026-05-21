@@ -1,0 +1,120 @@
+.detail-v1-header h1 { max-width: 870px; }
+.detail-v1-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(330px, 410px) minmax(280px, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.phone-column { display: grid; justify-items: center; }
+.detail-v1-phone { min-height: 940px; padding-bottom: 5rem; }
+.detail-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.icon-button,
+.follow-chip,
+.secondary-action {
+  background: rgba(242,247,245,.1);
+  color: var(--text);
+  border: 1px solid rgba(242,247,245,.16);
+}
+.photo-gallery,
+.detail-card,
+.spec-panel {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(242,247,245,.13);
+  background: rgba(70,81,88,.64);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.photo-gallery { margin: 1rem 0 .75rem; padding: .8rem; }
+.main-photo {
+  height: 260px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  border: 1px dashed rgba(242,247,245,.18);
+  background: linear-gradient(145deg, rgba(143,214,255,.1), rgba(47,155,255,.08)), var(--graphite-700);
+  color: rgba(242,247,245,.42);
+  font: 800 .72rem/1 "Chivo Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.photo-dots { display: flex; justify-content: center; gap: .35rem; margin-top: .7rem; }
+.photo-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(242,247,245,.24); }
+.photo-dots .active { background: var(--blue); }
+.detail-card { padding: .85rem; margin-bottom: .75rem; }
+.title-row,
+.owner-row,
+.activity-row,
+.engagement-actions,
+.sticky-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.title-row { align-items: flex-start; }
+.title-row h2 { font-size: 1.85rem; max-width: 230px; }
+.owner-row {
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid rgba(242,247,245,.1);
+  justify-content: flex-start;
+}
+.owner-row div:nth-child(2) { flex: 1; }
+.owner-row span,
+.story-card p,
+.activity-row span { display: block; color: var(--muted); font-size: .78rem; line-height: 1.35; margin-top: .18rem; }
+.spec-grid-detail { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .7rem; }
+.spec-grid-detail div { padding: .75rem; border-radius: 16px; background: rgba(48,57,62,.74); border: 1px solid rgba(242,247,245,.09); }
+.spec-grid-detail span { display: block; color: var(--muted); font: 800 .62rem/1 "Chivo Mono", monospace; text-transform: uppercase; margin-bottom: .4rem; }
+.spec-grid-detail strong { font-size: .84rem; }
+.activity-row { justify-content: flex-start; gap: 1rem; }
+.engagement-actions { margin-top: .75rem; justify-content: flex-start; }
+.engagement-actions button { background: transparent; color: rgba(242,247,245,.66); padding: 0; }
+.sticky-action-bar {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  padding: .75rem;
+  border-radius: 24px;
+  background: rgba(37,44,48,.94);
+  border: 1px solid rgba(242,247,245,.15);
+  backdrop-filter: blur(14px);
+}
+.sticky-action-bar button { flex: 1; padding: .95rem .8rem; }
+.primary-action { background: var(--blue); color: #06131f; }
+.spec-panel { padding: clamp(1.2rem, 3vw, 2rem); background: rgba(37,44,48,.55); border-radius: 34px; }
+.spec-panel h2 { font-size: clamp(2rem, 4vw, 4rem); }
+.spec-panel section { margin-top: 1.2rem; }
+.spec-panel section h3 { margin-bottom: .4rem; }
+.spec-panel p,
+.spec-panel li { color: var(--muted); line-height: 1.45; }
+.spec-panel ul { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+@media (max-width: 900px) {
+  .detail-v1-layout { grid-template-columns: 1fr; }
+  .spec-panel { order: -1; }
+}
+.real-photo {
+  background: #f7f8f8;
+  border-style: solid;
+  border-color: rgba(242,247,245,.22);
+  overflow: hidden;
+}
+.real-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}

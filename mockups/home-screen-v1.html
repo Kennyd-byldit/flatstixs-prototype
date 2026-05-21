@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Home Screen v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="home-screen-v1.css" />
+</head>
+<body>
+  <header class="page-header home-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Home is the social collector feed.</h1>
+      <p>This is the first official MVP Home screen direction: suggested collectors first, Following / For You tabs, then a scrolling feed of putter collector activity.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="home-screen-concept.html">Home Concept</a>
+      <a href="first-run-flow.html">First Run Flow</a>
+    </nav>
+  </header>
+
+  <main class="home-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Home Screen v1</p>
+      <div class="phone home-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="home-v1-top">
+          <div>
+            <p class="mini-label">FLATSTIXS</p>
+            <h2>Home</h2>
+          </div>
+          <button class="icon-button">Search</button>
+          <button class="avatar account-avatar" aria-label="Open account menu">KD</button>
+        </header>
+
+        <section class="suggested-module">
+          <div class="module-heading">
+            <div>
+              <p class="mini-label blue">Suggested Collectors</p>
+              <h3>Build your feed</h3>
+            </div>
+            <button class="text-button">See all</button>
+          </div>
+          <div class="suggested-scroll">
+            <article class="suggested-card">
+              <div class="avatar small">LH</div>
+              <strong>@leftyroll</strong>
+              <span>Ping + LAB · 24 putters</span>
+              <button>Follow</button>
+            </article>
+            <article class="suggested-card">
+              <div class="avatar small">BT</div>
+              <strong>@bettifit</strong>
+              <span>Bettinardi · 41 putters</span>
+              <button>Follow</button>
+            </article>
+            <article class="suggested-card">
+              <div class="avatar small">SC</div>
+              <strong>@cameronlab</strong>
+              <span>Scotty · 63 putters</span>
+              <button>Follow</button>
+            </article>
+          </div>
+        </section>
+
+        <div class="home-tabs" role="tablist" aria-label="Home feed tabs">
+          <button class="active">Following</button>
+          <button>For You</button>
+        </div>
+
+        <section class="feed-stack">
+          <article class="social-card primary-social-card">
+            <div class="card-head">
+              <div class="avatar small">RC</div>
+              <div>
+                <strong>@rollcollector</strong>
+                <span>Added to collection · 12m</span>
+              </div>
+              <button class="follow-chip">Follow</button>
+            </div>
+            <div class="photo-box hero-photo">Photo</div>
+            <div class="putter-title-row">
+              <div>
+                <p class="mini-label blue">SCOTTY CAMERON</p>
+                <h3>Studio Style Newport 2</h3>
+              </div>
+              <span class="badge">Open to Trade</span>
+            </div>
+            <div class="spec-strip"><span>34 in</span><span>RH</span><span>Good+</span><span>Headcover</span></div>
+            <div class="engagement-row"><button>Like</button><button>Comment</button><button>Message</button></div>
+          </article>
+
+          <article class="social-card">
+            <div class="card-head no-action">
+              <div class="avatar small">MD</div>
+              <div>
+                <strong>@milleddaily</strong>
+                <span>Posted restoration update · 38m</span>
+              </div>
+            </div>
+            <div class="photo-box medium-photo">Photo</div>
+            <h3>Bettinardi BB1 before/after</h3>
+            <p class="feed-copy">Fresh paint fill, softened topline chatter, original face milling preserved.</p>
+            <div class="engagement-row"><button>Like</button><button>Comment</button><button>Message</button></div>
+          </article>
+
+          <aside class="recommendation-insert">
+            <p class="mini-label blue">For You</p>
+            <h3>3 putters match your brands</h3>
+            <p>Scotty Cameron and Ping activity is trending among collectors like you.</p>
+          </aside>
+        </section>
+
+        <nav class="bottom-nav"><span class="active">Home</span><span>Search</span><span class="add">Add</span><span>Inbox</span><span>Collection</span></nav>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Home v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Home is where users return to see collector activity, discover people to follow, and engage with putter content.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Top bar with account avatar.</li>
+          <li>Suggested collectors carousel.</li>
+          <li>Following / For You tabs.</li>
+          <li>Scrolling social feed cards.</li>
+          <li>Occasional recommendation insert.</li>
+          <li>Persistent bottom navigation.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Follow suggested collectors.</li>
+          <li>Switch between Following and For You.</li>
+          <li>Like, comment, or message from feed cards.</li>
+          <li>Open account menu from avatar.</li>
+          <li>Move to Search, Add, Inbox, or Collection.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Content Rules</h3>
+        <ul>
+          <li>Following shows activity from followed collectors.</li>
+          <li>For You shows recommended collectors, putters, brands, and activity.</li>
+          <li>Marketplace signals appear as social context, not as ads.</li>
+          <li>Suggested collectors should refresh after users follow or dismiss people.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

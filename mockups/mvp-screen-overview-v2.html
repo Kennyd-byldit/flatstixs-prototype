@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs MVP Screen Overview v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-screen-overview-v2.css" />
+</head>
+<body>
+  <header class="overview-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen Overview v2</p>
+      <h1>The screen set, grouped by product flow.</h1>
+      <p>This version is organized in horizontal rows by journey so it is easier to scan: onboarding, core app, collection, social, messaging, and settings.</p>
+    </div>
+    <nav>
+      <a href="../demo/index.html">Clickable Demo</a>
+      <a href="mvp-flow-map.html">Flow Map</a>
+      <a href="index.html">All Concepts</a>
+    </nav>
+  </header>
+
+  <main class="overview-board">
+    <section class="screen-group">
+      <div class="group-heading"><span>01</span><div><h2>Landing</h2><p>The first public page before a user creates an account.</p></div></div>
+      <div class="screen-row single-row">
+        <a class="mini-screen" href="first-run-flow.html"><span>Landing</span><strong>Marketing intro + Create Account CTA</strong><em>first-run-flow.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group">
+      <div class="group-heading"><span>02</span><div><h2>Create Account</h2><p>The user creates an account and establishes basic credentials.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen" href="first-run-flow.html"><span>Create Account</span><strong>Name, email, handle, password</strong><em>first-run-flow.html</em></a>
+        <a class="mini-screen ghost" href="account-privacy-v1.html"><span>Account Settings</span><strong>Email, password, account controls</strong><em>account-privacy-v1.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group">
+      <div class="group-heading"><span>03</span><div><h2>Profile Setup</h2><p>Collector identity, preferences, and privacy inputs.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen" href="first-run-flow.html"><span>Profile Setup</span><strong>Collector type, brands, location, bio</strong><em>first-run-flow.html</em></a>
+        <a class="mini-screen" href="account-privacy-v1.html"><span>Privacy Setup</span><strong>Public/private account and default visibility</strong><em>account-privacy-v1.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group official-group">
+      <div class="group-heading"><span>04</span><div><h2>Core App</h2><p>The main daily usage loop: social discovery and intentional search.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen official" href="home-screen-v1.html"><span>Home v1</span><strong>Suggested collectors, Following / For You, social feed</strong><em>home-screen-v1.html</em></a>
+        <a class="mini-screen official" href="search-screen-v1.html"><span>Search v1</span><strong>Best matches, all results, filters</strong><em>search-screen-v1.html</em></a>
+        <a class="mini-screen official" href="putter-detail-v1.html"><span>Putter Detail v1</span><strong>Item profile, specs, owner, message CTA</strong><em>putter-detail-v1.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group official-group">
+      <div class="group-heading"><span>05</span><div><h2>Collection Management</h2><p>How a user adds, manages, edits, and controls their own putters.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen official" href="add-putter-v1.html"><span>Add Putter v1</span><strong>Photos, specs, status, visibility, story</strong><em>add-putter-v1.html</em></a>
+        <a class="mini-screen official" href="collection-screen-v1.html"><span>My Collection v1</span><strong>Status filters, putter list, privacy labels</strong><em>collection-screen-v1.html</em></a>
+        <a class="mini-screen official" href="edit-putter-v1.html"><span>Edit Putter v1</span><strong>Owner controls, private fields, save changes</strong><em>edit-putter-v1.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group official-group">
+      <div class="group-heading"><span>06</span><div><h2>Social Profile</h2><p>How users view and interact with other collectors.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen official" href="collector-profile-v1.html"><span>Collector Profile v1</span><strong>Public identity, stats, follow/message, collection grid</strong><em>collector-profile-v1.html</em></a>
+        <a class="mini-screen ghost" href="collector-profile-v1.html"><span>Private Profile State</span><strong>Limited preview + request to follow</strong><em>future state</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group official-group">
+      <div class="group-heading"><span>07</span><div><h2>Messaging</h2><p>Communication around putters, trades, sales, and collector relationships.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen official" href="inbox-conversation-v1.html"><span>Inbox v1</span><strong>Message list, unread/trade/sale filters</strong><em>inbox-conversation-v1.html</em></a>
+        <a class="mini-screen official" href="inbox-conversation-v1.html"><span>Conversation v1</span><strong>Linked putter, chat thread, composer</strong><em>inbox-conversation-v1.html</em></a>
+      </div>
+    </section>
+
+    <section class="screen-group official-group">
+      <div class="group-heading"><span>08</span><div><h2>Account + Settings</h2><p>Avatar-accessed controls for profile, privacy, notifications, and payment placeholders.</p></div></div>
+      <div class="screen-row">
+        <a class="mini-screen official" href="account-privacy-v1.html"><span>Account / Privacy v1</span><strong>Profile, privacy, notifications, payment info</strong><em>account-privacy-v1.html</em></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Home Screen Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="home-screen-concept.css" />
+</head>
+<body>
+  <header class="page-header home-concept-header">
+    <div>
+      <p class="eyebrow">FlatStixs Home Concept</p>
+      <h1>A returning-user social home screen.</h1>
+      <p>Home is now structured like a social platform: suggested collectors up top, Following / For You tabs, then a scrollable feed of collector activity.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="first-run-flow.html">First Run Flow</a>
+      <a href="mvp-wireframes.html">All MVP Screens</a>
+    </nav>
+  </header>
+
+  <main class="home-concept-wrap">
+    <section class="phone-wrap">
+      <p class="screen-label">Home - Returning User</p>
+      <div class="phone home-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+        <header class="home-top">
+          <div>
+            <p class="mini-label">FLATSTIXS</p>
+            <h2>Home</h2>
+          </div>
+          <button class="search-button">Search</button>
+          <div class="avatar">KD</div>
+        </header>
+
+        <section class="suggested-top">
+          <div class="section-heading">
+            <div><p class="mini-label blue">Suggested Collectors</p><h3>Build your feed</h3></div>
+            <button class="tiny-link">See all</button>
+          </div>
+          <div class="suggested-rail">
+            <article class="collector-suggest"><div class="avatar small">LH</div><strong>@leftyroll</strong><span>Ping + LAB · 24</span><button>Follow</button></article>
+            <article class="collector-suggest"><div class="avatar small">BT</div><strong>@bettifit</strong><span>Bettinardi · 41</span><button>Follow</button></article>
+            <article class="collector-suggest"><div class="avatar small">SC</div><strong>@cameronlab</strong><span>Scotty · 63</span><button>Follow</button></article>
+          </div>
+        </section>
+
+        <div class="feed-tabs">
+          <button class="active">Following</button>
+          <button>For You</button>
+        </div>
+
+        <article class="feed-card-home">
+          <div class="activity-head">
+            <div class="avatar small">RC</div>
+            <div><strong>@rollcollector</strong><span>Added to collection · 12m</span></div>
+            <button class="tiny-action">Follow</button>
+          </div>
+          <div class="home-photo large-home-photo">Photo</div>
+          <div class="activity-title-row">
+            <div>
+              <p class="mini-label blue">SCOTTY CAMERON</p>
+              <h3>Studio Style Newport 2</h3>
+            </div>
+            <span class="badge">Open to Trade</span>
+          </div>
+          <div class="spec-strip"><span>34 in</span><span>RH</span><span>Good+</span><span>Headcover</span></div>
+          <div class="social-actions"><span>Like</span><span>Comment</span><span>Message</span></div>
+        </article>
+
+        <article class="feed-card-home smaller-card">
+          <div class="activity-head">
+            <div class="avatar small">MD</div>
+            <div><strong>@milleddaily</strong><span>Posted restoration update · 38m</span></div>
+          </div>
+          <div class="home-photo medium-home-photo">Photo</div>
+          <h3>Bettinardi BB1 before/after</h3>
+          <p class="feed-copy">Fresh paint fill, softened topline chatter, original face milling preserved.</p>
+          <div class="social-actions"><span>Like</span><span>Comment</span><span>Message</span></div>
+        </article>
+
+        <section class="trend-insert">
+          <p class="mini-label blue">For You</p>
+          <h3>3 putters match your brands</h3>
+          <p>Scotty Cameron and Ping listings are active in your collector circle.</p>
+        </section>
+
+        <nav class="bottom-nav"><span class="active">Home</span><span>Search</span><span class="add">Add</span><span>Inbox</span><span>Collection</span></nav>
+      </div>
+    </section>
+
+    <aside class="home-notes">
+      <p class="eyebrow">Home Screen Notes</p>
+      <h2>Revised social structure</h2>
+      <ul>
+        <li><strong>Suggested Collectors:</strong> now sits at the top so users can build their social graph quickly.</li>
+        <li><strong>Following tab:</strong> shows activity from collectors the user chose to follow.</li>
+        <li><strong>For You tab:</strong> shows recommended putters, collectors, and activity based on brands and interests.</li>
+        <li><strong>Feed cards:</strong> are the Instagram-like scroll: collector activity, putter photos, likes, comments, and messages.</li>
+        <li><strong>Trend inserts:</strong> appear between feed cards, but should be occasional so Home stays social-first.</li>
+        <li><strong>Top-right avatar:</strong> remains account/profile/settings access.</li>
+      </ul>
+    </aside>
+  </main>
+</body>
+</html>

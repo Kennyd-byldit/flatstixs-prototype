@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs MVP Flow Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-flow-map.css" />
+</head>
+<body>
+  <header class="map-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Flow Map</p>
+      <h1>How the first version moves from screen to screen.</h1>
+      <p>This map shows the core MVP paths before we build more wireframes. Solid arrows are primary actions. Dashed arrows are optional or secondary paths.</p>
+    </div>
+    <nav>
+      <a href="first-run-flow.html">First Run Flow</a>
+      <a href="mvp-wireframes.html">All MVP Screens</a>
+      <a href="index.html">Concepts</a>
+    </nav>
+  </header>
+
+  <section class="legend-bar">
+    <div class="legend-item"><span class="swatch gray"></span><strong>Standard Screen</strong><small>Normal MVP screen or step</small></div>
+    <div class="legend-item"><span class="swatch blue"></span><strong>Primary / Destination</strong><small>Key action or end state</small></div>
+    <div class="legend-item"><span class="swatch dashed-box"></span><strong>Optional / Future</strong><small>Secondary path or later feature</small></div>
+    <div class="legend-item"><span class="line solid"></span><strong>Primary Path</strong><small>Main user action</small></div>
+    <div class="legend-item"><span class="line dashed-line"></span><strong>Optional Path</strong><small>Secondary route</small></div>
+  </section>
+
+  <main class="map-board">
+    <section class="lane onboarding">
+      <div class="lane-title">
+        <span>01</span>
+        <div><h2>First-Time User</h2><p>New collector creates an account, sets up profile, and adds the first putter.</p></div>
+      </div>
+      <div class="flow-row">
+        <article class="node entry"><p>Landing</p><strong>Create Account</strong><small>CTA: Create Account</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Create Account</p><strong>Account Setup</strong><small>Name, email, handle, password</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Profile Setup</p><strong>Collector Profile</strong><small>Collector type, brands, current putters, bio</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Add Putter</p><strong>First Collection Item</strong><small>Photos, brand, model, condition, status</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Collection Created</p><strong>Success State</strong><small>View collection or add another putter</small></article>
+        <i class="arrow"></i>
+        <article class="node destination"><p>Kenny's Collection</p><strong>Collection Home</strong><small>First owned putter appears here</small></article>
+      </div>
+      <div class="secondary-row">
+        <article class="node ghost"><p>Skip Add Putter</p><strong>Empty Collection</strong><small>If user skips first item</small></article>
+        <i class="arrow dashed"></i>
+        <article class="node ghost"><p>Kenny's Collection</p><strong>Empty State</strong><small>Prompt to add first putter</small></article>
+      </div>
+    </section>
+
+    <section class="lane nav-lane">
+      <div class="lane-title">
+        <span>02</span>
+        <div><h2>Main App Navigation</h2><p>Once logged in, bottom navigation anchors the core product.</p></div>
+      </div>
+      <div class="hub-layout">
+        <article class="node hub"><p>Bottom Nav</p><strong>Global Navigation</strong><small>Visible on primary app screens</small></article>
+        <div class="hub-spokes">
+          <article class="node"><p>Home</p><strong>Home</strong><small>Posts, new putters, collector activity</small></article>
+          <article class="node"><p>Search</p><strong>Search</strong><small>Search putters, brands, collectors</small></article>
+          <article class="node primary-node"><p>Add</p><strong>Add Putter</strong><small>Primary creation action</small></article>
+          <article class="node"><p>Inbox</p><strong>Messages</strong><small>Conversations and inquiries</small></article>
+          <article class="node"><p>Collection</p><strong>My Collection</strong><small>Owned putters and collection management</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lane add-flow">
+      <div class="lane-title">
+        <span>03</span>
+        <div><h2>Add Putter Flow</h2><p>The key activation behavior after signup.</p></div>
+      </div>
+      <div class="flow-row compact">
+        <article class="node primary-node"><p>Add Button</p><strong>Add Putter</strong><small>From bottom nav or collection</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Photo Upload</p><strong>Add Photos</strong><small>Face, sole, cavity, grip, shaft label</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Putter Details</p><strong>Specs + Story</strong><small>Brand, model, condition, status</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Publish</p><strong>Add to Collection</strong><small>Creates putter detail page</small></article>
+        <i class="arrow"></i>
+        <article class="node destination"><p>Putter Detail</p><strong>New Item Page</strong><small>View, edit, share, message status</small></article>
+      </div>
+      <div class="secondary-row three">
+        <article class="node ghost"><p>Save Draft</p><strong>Draft Putter</strong><small>Return later</small></article>
+        <article class="node ghost"><p>Change Status</p><strong>Showcase / Trade / Sale</strong><small>Controls discoverability</small></article>
+        <article class="node ghost"><p>Add Another</p><strong>Repeat Add Flow</strong><small>Build collection faster</small></article>
+      </div>
+    </section>
+
+    <section class="lane discovery-flow">
+      <div class="lane-title">
+        <span>04</span>
+        <div><h2>Search + Inquiry Flow</h2><p>How a collector finds putters and starts a conversation.</p></div>
+      </div>
+      <div class="flow-row compact">
+        <article class="node"><p>Search</p><strong>Search / Browse</strong><small>Brand, model, status, condition</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Search Results</p><strong>Putters + Collectors</strong><small>Filtered cards and profiles</small></article>
+        <i class="arrow"></i>
+        <article class="node destination"><p>Putter Detail</p><strong>Review Item</strong><small>Photos, specs, story, owner</small></article>
+        <i class="arrow"></i>
+        <article class="node primary-node"><p>Message Owner</p><strong>Putter Inquiry</strong><small>Ask question, trade, sale interest</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Conversation</p><strong>Inbox Thread</strong><small>Linked to the putter</small></article>
+      </div>
+      <div class="secondary-row three">
+        <article class="node ghost"><p>Open Collector</p><strong>Collector Profile</strong><small>Follow or view collection</small></article>
+        <article class="node ghost"><p>Save Putter</p><strong>Watchlist</strong><small>Later feature / should-have</small></article>
+        <article class="node ghost"><p>Add to Wishlist</p><strong>Wishlist Match</strong><small>Later feature / should-have</small></article>
+      </div>
+    </section>
+
+    <section class="lane collection-flow">
+      <div class="lane-title">
+        <span>05</span>
+        <div><h2>Collection Management</h2><p>How users manage what they own and what others can discover.</p></div>
+      </div>
+      <div class="flow-row compact">
+        <article class="node"><p>Collection</p><strong>My Collection</strong><small>Grid, filters, summary</small></article>
+        <i class="arrow"></i>
+        <article class="node destination"><p>Putter Detail</p><strong>Owned Item</strong><small>Specs, story, photos</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Edit Putter</p><strong>Manage Item</strong><small>Photos, details, status</small></article>
+        <i class="arrow"></i>
+        <article class="node primary-node"><p>Status</p><strong>Availability</strong><small>Showcase, Open to Trade, For Sale, Private</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Search</p><strong>Search Visible</strong><small>Only if public status allows</small></article>
+      </div>
+      <div class="secondary-row three">
+        <article class="node ghost"><p>Profile</p><strong>Public Collector Profile</strong><small>Collection visible to others</small></article>
+        <article class="node ghost"><p>Delete</p><strong>Remove Item</strong><small>Confirmation required</small></article>
+        <article class="node ghost"><p>Private Details</p><strong>Hidden Fields</strong><small>Purchase price, serial number later</small></article>
+      </div>
+    </section>
+
+    <section class="lane messaging-flow">
+      <div class="lane-title">
+        <span>06</span>
+        <div><h2>Messaging + Trust</h2><p>Basic communication for trade or sale interest in the MVP.</p></div>
+      </div>
+      <div class="flow-row compact">
+        <article class="node"><p>Putter Detail</p><strong>Message Owner</strong><small>Starts inquiry</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Putter Inquiry</p><strong>Suggested Prompt</strong><small>Is this available? Open to trade?</small></article>
+        <i class="arrow"></i>
+        <article class="node destination"><p>Conversation</p><strong>Inbox Thread</strong><small>Messages linked to putter</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Owner Profile</p><strong>Trust Check</strong><small>Collection, followers, completed trades later</small></article>
+      </div>
+      <div class="secondary-row three">
+        <article class="node ghost"><p>Report User</p><strong>Safety</strong><small>Required MVP utility</small></article>
+        <article class="node ghost"><p>Block User</p><strong>Safety</strong><small>Required MVP utility</small></article>
+        <article class="node ghost"><p>Offer Builder</p><strong>Future</strong><small>Structured trade flow later</small></article>
+      </div>
+    </section>
+    <section class="lane profile-flow">
+      <div class="lane-title">
+        <span>07</span>
+        <div><h2>Account Menu + Settings</h2><p>The top-right avatar opens profile, account, privacy, and payment settings.</p></div>
+      </div>
+      <div class="flow-row compact">
+        <article class="node"><p>Top-Right Avatar</p><strong>Account Menu</strong><small>Access from Home and primary app screens</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Account Menu</p><strong>Profile / Settings</strong><small>Edit profile, account, privacy, payments</small></article>
+        <i class="arrow"></i>
+        <article class="node primary-node"><p>Edit Profile</p><strong>Collector Details</strong><small>Photo, bio, location, collector type, brands</small></article>
+        <i class="arrow"></i>
+        <article class="node"><p>Account Settings</p><strong>Account, Privacy + Payments</strong><small>Email, password, notifications, blocked users, card info</small></article>
+      </div>
+      <div class="secondary-row three">
+        <article class="node ghost"><p>Public Profile</p><strong>View As Others</strong><small>See what other collectors see</small></article>
+        <article class="node ghost"><p>Notification Settings</p><strong>Activity Controls</strong><small>Messages, comments, follows</small></article>
+        <article class="node ghost"><p>Safety</p><strong>Report / Block</strong><small>Required MVP utility</small></article>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

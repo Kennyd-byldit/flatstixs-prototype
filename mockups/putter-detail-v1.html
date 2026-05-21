@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Putter Detail v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="putter-detail-v1.css" />
+</head>
+<body>
+  <header class="page-header detail-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Putter Detail is the item profile.</h1>
+      <p>This screen is where a collector views one putter in detail, checks specs and story, sees who owns it, and decides whether to like, comment, follow, or message.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="home-screen-v1.html">Home v1</a>
+      <a href="search-screen-v1.html">Search v1</a>
+    </nav>
+  </header>
+
+  <main class="detail-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Putter Detail v1</p>
+      <div class="phone detail-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="detail-top">
+          <button class="icon-button">Back</button>
+          <button class="icon-button">Save</button>
+        </header>
+
+        <section class="photo-gallery">
+          <div class="main-photo real-photo"><img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Studio Style Newport 2 putter on white background" /></div>
+          <div class="photo-dots"><span class="active"></span><span></span><span></span><span></span></div>
+        </section>
+
+        <section class="detail-card title-card">
+          <div class="title-row">
+            <div>
+              <p class="mini-label blue">SCOTTY CAMERON</p>
+              <h2>Studio Style Newport 2</h2>
+            </div>
+            <span class="badge">Open to Trade</span>
+          </div>
+          <div class="owner-row">
+            <div class="avatar small">RC</div>
+            <div>
+              <strong>@rollcollector</strong>
+              <span>38 putters · Scotty + Ping collector</span>
+            </div>
+            <button class="follow-chip">Follow</button>
+          </div>
+        </section>
+
+        <section class="detail-card spec-card">
+          <div class="section-heading-simple">
+            <p class="mini-label blue">Specs</p>
+          </div>
+          <div class="spec-grid-detail">
+            <div><span>Length</span><strong>34 in</strong></div>
+            <div><span>Hand</span><strong>RH</strong></div>
+            <div><span>Condition</span><strong>Good+</strong></div>
+            <div><span>Headcover</span><strong>Included</strong></div>
+            <div><span>Finish</span><strong>Studio Stainless</strong></div>
+            <div><span>Status</span><strong>Open Trade</strong></div>
+          </div>
+        </section>
+
+        <section class="detail-card story-card">
+          <p class="mini-label blue">Putter Story</p>
+          <p>Clean gamer with original headcover. Light sole chatter, face milling still sharp. Mainly interested in Bettinardi or older Ping trades.</p>
+        </section>
+
+        <section class="detail-card activity-card-detail">
+          <div class="activity-row"><span>24 likes</span><span>8 comments</span><span>12 saves</span></div>
+          <div class="engagement-actions"><button>Like</button><button>Comment</button><button>Message</button></div>
+        </section>
+
+        <div class="sticky-action-bar">
+          <button class="secondary-action">Comment</button>
+          <button class="primary-action">Message Owner</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Putter Detail v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Putter Detail is the canonical page for an individual putter. Home, Search, Collection, Collector Profile, and Messages can all route here.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Photo gallery.</li>
+          <li>Brand, model, and availability status.</li>
+          <li>Owner card with follow action.</li>
+          <li>Spec grid.</li>
+          <li>Putter story/notes.</li>
+          <li>Engagement counts and actions.</li>
+          <li>Sticky bottom action bar.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Message owner if viewing another user's putter.</li>
+          <li>Edit putter if viewing your own putter.</li>
+          <li>Follow owner.</li>
+          <li>Like or comment.</li>
+          <li>Save/watch putter later.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Owner vs Viewer Rules</h3>
+        <ul>
+          <li>If this is someone else's putter, primary CTA is Message Owner.</li>
+          <li>If this is your putter, primary CTA becomes Edit Putter.</li>
+          <li>Private fields like serial number and purchase price are never shown publicly.</li>
+          <li>Private or followers-only putters only appear to users with permission.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Edit Putter v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="edit-putter-v1.css" />
+</head>
+<body>
+  <header class="page-header edit-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Edit Putter is owner control.</h1>
+      <p>This screen lets a collector update an existing putter, including public details, trade/sale status, visibility, story, and private owner-only fields.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="add-putter-v1.html">Add Putter v1</a>
+      <a href="collection-screen-v1.html">Collection v1</a>
+    </nav>
+  </header>
+
+  <main class="edit-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Edit Putter v1</p>
+      <div class="phone edit-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="edit-top">
+          <button class="icon-button">Cancel</button>
+          <div>
+            <p class="mini-label">OWNER MODE</p>
+            <h2>Edit Putter</h2>
+          </div>
+          <button class="icon-button">Save</button>
+        </header>
+
+        <section class="owner-banner">
+          <p class="mini-label blue">Editing</p>
+          <h3>Studio Style Newport 2</h3>
+          <p>Changes update this putter's detail page and collection visibility.</p>
+        </section>
+
+        <section class="edit-photo-card">
+          <div class="edit-photo-main"><img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Newport 2" /></div>
+          <div class="photo-actions"><button class="text-button">Reorder</button><button class="text-button">Add photos</button></div>
+        </section>
+
+        <section class="edit-section fields-card">
+          <p class="mini-label blue">Public Details</p>
+          <label><span>Brand</span><strong>Scotty Cameron</strong></label>
+          <label><span>Model</span><strong>Studio Style Newport 2</strong></label>
+          <label><span>Length</span><strong>34 in</strong></label>
+          <label><span>Handedness</span><strong>Right-handed</strong></label>
+          <label><span>Condition</span><strong>Good+</strong></label>
+        </section>
+
+        <section class="edit-section">
+          <p class="mini-label blue">Status + Visibility</p>
+          <div class="segmented-setting"><span>Status</span><div><button>Showcase</button><button class="active">Open Trade</button><button>For Sale</button></div></div>
+          <div class="segmented-setting"><span>Visibility</span><div><button class="active">Public</button><button>Followers</button><button>Private</button></div></div>
+        </section>
+
+        <section class="edit-section story-section">
+          <p class="mini-label blue">Story / Notes</p>
+          <p>Clean gamer with original headcover. Light sole chatter, face milling still sharp.</p>
+        </section>
+
+        <section class="edit-section private-section">
+          <p class="mini-label blue">Private Owner Fields</p>
+          <label><span>Serial number</span><strong>Private</strong></label>
+          <label><span>Purchase price</span><strong>$325</strong></label>
+          <label><span>Acquired from</span><strong>Local collector</strong></label>
+        </section>
+
+        <section class="danger-zone">
+          <button>Remove from Collection</button>
+        </section>
+
+        <div class="sticky-save-bar">
+          <button class="secondary-action">Preview</button>
+          <button class="primary-action">Save Changes</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Edit Putter v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Edit Putter lets owners manage an existing collection item after it has been created.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Owner mode header.</li>
+          <li>Photo management.</li>
+          <li>Public putter detail fields.</li>
+          <li>Status controls.</li>
+          <li>Visibility controls.</li>
+          <li>Story/notes.</li>
+          <li>Private owner-only fields.</li>
+          <li>Remove from Collection action.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Save changes.</li>
+          <li>Preview public detail page.</li>
+          <li>Change trade/sale/showcase status.</li>
+          <li>Change visibility.</li>
+          <li>Add or reorder photos.</li>
+          <li>Remove putter from collection.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Privacy Rules</h3>
+        <ul>
+          <li>Private owner fields never show on public putter detail.</li>
+          <li>Changing visibility controls whether the putter appears in Search, Home, and public profiles.</li>
+          <li>Remove from Collection should require confirmation.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

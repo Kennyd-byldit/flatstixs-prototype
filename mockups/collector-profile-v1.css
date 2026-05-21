@@ -1,0 +1,108 @@
+.profile-v1-header h1 { max-width: 910px; }
+.profile-v1-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(330px, 410px) minmax(280px, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.phone-column { display: grid; justify-items: center; }
+.profile-v1-phone { min-height: 960px; }
+.profile-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.icon-button,
+.secondary-button {
+  background: rgba(242,247,245,.1);
+  color: var(--text);
+  border: 1px solid rgba(242,247,245,.16);
+}
+.profile-hero-card,
+.trust-strip,
+.featured-profile-card,
+.profile-grid article,
+.spec-panel {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(242,247,245,.13);
+  background: rgba(70,81,88,.64);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.profile-hero-card { margin: 1rem 0 .75rem; padding: 1rem; text-align: center; }
+.hero-avatar { width: 78px; height: 78px; margin: 0 auto .8rem; font-size: 1.25rem; }
+.profile-hero-card p { color: var(--muted); line-height: 1.4; font-size: .86rem; }
+.brand-row { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin: .8rem 0; }
+.brand-row span { padding: .45rem .55rem; border-radius: 999px; background: rgba(47,155,255,.13); color: var(--blue-soft); font-size: .68rem; font-weight: 900; }
+.profile-stats,
+.trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.profile-stats div,
+.trust-strip div { padding: .65rem .35rem; border-radius: 16px; background: rgba(242,247,245,.08); }
+.profile-stats strong,
+.profile-stats span,
+.trust-strip strong,
+.trust-strip span { display: block; }
+.profile-stats span,
+.trust-strip span { color: var(--muted); font-size: .64rem; }
+.profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .9rem; }
+.primary-button { background: var(--blue); color: #06131f; }
+.trust-strip { padding: .65rem; margin-bottom: .75rem; text-align: center; }
+.profile-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: .45rem;
+  overflow-x: auto;
+  margin-bottom: .75rem;
+}
+.profile-tabs button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: .7rem .8rem; background: rgba(242,247,245,.1); color: var(--muted); font-weight: 900; font-size: .75rem; }
+.profile-tabs button.active { background: var(--blue); color: #06131f; }
+.featured-profile-card {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem;
+  margin-bottom: .75rem;
+}
+.profile-photo,
+.grid-photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f7f8f8;
+  border: 1px solid rgba(242,247,245,.18);
+  color: rgba(242,247,245,.42);
+  font: 800 .62rem/1 "Chivo Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.profile-photo { height: 76px; }
+.profile-photo img,
+.grid-photo img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+.featured-profile-card span:not(.badge) { color: var(--muted); font-size: .76rem; }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding-bottom: 4.8rem; }
+.profile-grid article { min-height: 158px; padding: .75rem; }
+.grid-photo { height: 86px; margin-bottom: .6rem; }
+.dark-photo { background: linear-gradient(145deg, rgba(143,214,255,.1), rgba(47,155,255,.08)), var(--graphite-700); border-style: dashed; }
+.profile-grid strong,
+.profile-grid span { display: block; }
+.profile-grid span { color: var(--muted); font-size: .74rem; margin-top: .2rem; }
+.spec-panel { padding: clamp(1.2rem, 3vw, 2rem); background: rgba(37,44,48,.55); border-radius: 34px; }
+.spec-panel h2 { font-size: clamp(2rem, 4vw, 4rem); }
+.spec-panel section { margin-top: 1.2rem; }
+.spec-panel section h3 { margin-bottom: .4rem; }
+.spec-panel p,
+.spec-panel li { color: var(--muted); line-height: 1.45; }
+.spec-panel ul { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+@media (max-width: 900px) {
+  .profile-v1-layout { grid-template-columns: 1fr; }
+  .spec-panel { order: -1; }
+}

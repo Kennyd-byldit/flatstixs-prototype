@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatStixs Add Putter v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mvp-wireframes.css" />
+  <link rel="stylesheet" href="add-putter-v1.css" />
+</head>
+<body>
+  <header class="page-header add-v1-header">
+    <div>
+      <p class="eyebrow">FlatStixs MVP Screen v1</p>
+      <h1>Add Putter turns photos into a collection item.</h1>
+      <p>This screen is the creation flow: upload useful photos, add specs, choose visibility/status, and publish the putter into the user's collection.</p>
+    </div>
+    <nav>
+      <a href="mvp-flow-map.html">MVP Flow Map</a>
+      <a href="putter-detail-v1.html">Putter Detail v1</a>
+      <a href="home-screen-v1.html">Home v1</a>
+    </nav>
+  </header>
+
+  <main class="add-v1-layout">
+    <section class="phone-column">
+      <p class="screen-label">Add Putter v1</p>
+      <div class="phone add-v1-phone">
+        <div class="status-row"><span>9:41</span><span>82%</span></div>
+
+        <header class="add-top">
+          <button class="icon-button">Cancel</button>
+          <div>
+            <p class="mini-label">NEW COLLECTION ITEM</p>
+            <h2>Add Putter</h2>
+          </div>
+          <button class="icon-button">Draft</button>
+        </header>
+
+        <section class="photo-upload-card">
+          <div class="upload-heading">
+            <div>
+              <p class="mini-label blue">Photos</p>
+              <h3>Add 3-5 clear photos</h3>
+            </div>
+            <button class="text-button">Add</button>
+          </div>
+          <div class="main-upload-photo">
+            <img src="https://dks.scene7.com/is/image/GolfGalaxy/25SCNMSTDSLCTNWPRPTRD?fit=constrain&fmt=webp&hei=900&op_sharpen=1&qlt=85&wid=900" alt="Scotty Cameron Studio Style Newport 2 product photo" />
+          </div>
+          <div class="photo-strip">
+            <article><img src="https://www.scottycameron.com/media/uhoop0kj/2025studiostyle_newport2_face.jpg" alt="Newport 2 face photo" /><span>Face</span></article>
+            <article><img src="https://www.scottycameron.com/media/l14fu02r/2025studiostyle_newport2_back.jpg" alt="Newport 2 back photo" /><span>Back</span></article>
+            <article><img src="https://www.scottycameron.com/media/50hldg4t/2025studiostyle_newport2_pp.jpg" alt="Newport 2 profile photo" /><span>Profile</span></article>
+            <article class="empty-thumb"><span>+</span><small>Grip</small></article>
+          </div>
+        </section>
+
+        <section class="form-card smart-card">
+          <div class="smart-row">
+            <div>
+              <p class="mini-label blue">Smart Draft</p>
+              <h3>Suggested details</h3>
+            </div>
+            <span class="confidence-pill">86%</span>
+          </div>
+          <p>FlatStixs can suggest details from photos later. For MVP, users confirm manually.</p>
+        </section>
+
+        <section class="form-card fields-card">
+          <label><span>Brand</span><strong>Scotty Cameron</strong></label>
+          <label><span>Model</span><strong>Studio Style Newport 2</strong></label>
+          <label><span>Length</span><strong>34 in</strong></label>
+          <label><span>Handedness</span><strong>Right-handed</strong></label>
+          <label><span>Condition</span><strong>Good+</strong></label>
+          <label><span>Status</span><strong>Showcase only</strong></label>
+          <label><span>Visibility</span><strong>Public</strong></label>
+        </section>
+
+        <section class="form-card story-entry">
+          <p class="mini-label blue">Story / Notes</p>
+          <p>Clean gamer with original headcover. Light sole chatter, face milling still sharp.</p>
+        </section>
+
+        <div class="sticky-publish-bar">
+          <button class="secondary-action">Save Draft</button>
+          <button class="primary-action">Add to Collection</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="spec-panel">
+      <p class="eyebrow">Screen Definition</p>
+      <h2>Add Putter v1 Behavior</h2>
+      <section>
+        <h3>Purpose</h3>
+        <p>Add Putter lets a collector create a new putter record with photos, specs, status, privacy, and notes.</p>
+      </section>
+      <section>
+        <h3>Required Sections</h3>
+        <ul>
+          <li>Photo upload area with recommended photo types.</li>
+          <li>Suggested/smart draft area for future AI support.</li>
+          <li>Core specs form.</li>
+          <li>Status and visibility controls.</li>
+          <li>Story or private notes entry.</li>
+          <li>Save Draft and Add to Collection actions.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Primary Actions</h3>
+        <ul>
+          <li>Add photos.</li>
+          <li>Confirm brand/model/specs.</li>
+          <li>Choose status: Showcase, Open to Trade, For Sale, Private.</li>
+          <li>Choose visibility: Public, Followers Only, Private.</li>
+          <li>Publish to Collection.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>After Publish</h3>
+        <ul>
+          <li>Creates a Putter Detail page.</li>
+          <li>Adds the putter to the user's Collection.</li>
+          <li>If public, it may appear in Home and Search.</li>
+          <li>If private, only the owner can see it.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
