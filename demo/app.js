@@ -34,6 +34,7 @@ const prototypeSeed = {
   selectedPutterId: 'newport-2',
   editingPutterId: null,
   photoPreview: null,
+  photoDeleteSlot: null,
   history: [],
   following: ['@rollcollector'],
   profile: {
@@ -126,7 +127,8 @@ const appSeed = {
   myPutters: [],
   pendingPhoto: '',
   pendingPhotos: {},
-  activePhotoSlot: 'address'
+  activePhotoSlot: 'address',
+  photoDeleteSlot: null
 };
 
 const seed = IS_PROTOTYPE ? prototypeSeed : appSeed;
@@ -135,6 +137,7 @@ const app = document.querySelector('#app');
 const bottomNav = document.querySelector('#bottomNav');
 const navButtons = [...document.querySelectorAll('.bottom-nav button')];
 let toastTimer;
+let preserveScroll = false;
 
 const state = loadState();
 
@@ -220,7 +223,7 @@ function pendingPhotos() {
 
 function photoForSlot(slot) {
   const photos = pendingPhotos();
-  return photos[slot] || (IS_PROTOTYPE ? DEMO_PHOTOS[slot] : '');
+  return Object.prototype.hasOwnProperty.call(photos, slot) ? photos[slot] : (IS_PROTOTYPE ? DEMO_PHOTOS[slot] : '');
 }
 
 function photoSlot([slot, label, hint], main = false) {
@@ -228,15 +231,17 @@ function photoSlot([slot, label, hint], main = false) {
   if (src) {
     return `
       <article class="photo-slot ${main ? 'main' : ''}">
-        <button class="photo ${main ? 'hero-photo' : 'slot-photo'}" type="button" data-action="view-photo" data-photo-src="${src}" data-photo-label="${label} photo">
+        <input type="file" accept="image/*" capture="environment" data-input="putter-photo-camera" data-slot="${slot}" hidden />
+        <button class="photo ${main ? 'hero-photo' : 'slot-photo'} filled-photo" type="button" data-action="view-photo" data-photo-src="${src}" data-photo-label="${label} photo" data-slot="${slot}">
           <img src="${src}" alt="${label} putter photo" />
         </button>
-        <div class="photo-slot-meta"><div><strong>${label}</strong><span>${hint}</span></div><button class="text-button" type="button" data-action="retake-photo" data-slot="${slot}">Retake</button><button class="ghost photo-delete" type="button" data-action="delete-photo" data-slot="${slot}">Delete</button></div>
+        <div class="photo-slot-meta"><strong>${label}</strong><span>${hint}</span></div>
       </article>
     `;
   }
   return `
-    <label class="photo-slot ${main ? 'main' : ''}" for="putter-photo-camera-input" data-action="select-photo-slot" data-slot="${slot}">
+    <label class="photo-slot ${main ? 'main' : ''}" data-action="select-photo-slot" data-slot="${slot}">
+      <input type="file" accept="image/*" capture="environment" data-input="putter-photo-camera" data-slot="${slot}" hidden />
       <div class="photo ${main ? 'hero-photo' : 'slot-photo'}">${src ? `<img src="${src}" alt="${label} putter photo" />` : '<span class="photo-empty">Tap to add</span>'}</div>
       <strong>${label}</strong>
       <span>${hint}</span>
@@ -246,12 +251,20 @@ function photoSlot([slot, label, hint], main = false) {
 
 function photoViewer() {
   if (!state.photoPreview?.src) return '';
+  const slot = state.photoPreview.slot;
+  const label = state.photoPreview.label || 'Putter photo';
+  const confirmDelete = state.photoDeleteSlot === slot;
+  const viewerActions = slot ? `
+    <div class="photo-viewer-actions">
+      ${confirmDelete ? `<p class="muted confirm-copy">Delete this ${label.replace(' photo', '')} photo?</p><button class="ghost" type="button" data-action="cancel-delete-photo">Cancel</button><button class="btn danger-button" type="button" data-action="confirm-delete-photo" data-slot="${slot}">Delete Photo</button>` : `<button class="ghost" type="button" data-action="retake-photo" data-slot="${slot}">Retake</button><button class="ghost photo-delete" type="button" data-action="delete-photo" data-slot="${slot}">Delete</button><button class="btn" type="button" data-action="close-photo">Close</button>`}
+    </div>
+  ` : '<button class="btn block" type="button" data-action="close-photo">Close</button>';
   return `
     <aside class="photo-viewer" data-action="close-photo">
       <div class="photo-viewer-card" data-action="photo-viewer-card">
-        <button class="ghost" type="button" data-action="close-photo">Close</button>
         <img src="${state.photoPreview.src}" alt="${state.photoPreview.label || 'Expanded putter photo'}" />
-        <p class="muted">${state.photoPreview.label || 'Putter photo'}</p>
+        <p class="muted">${label}</p>
+        ${viewerActions}
       </div>
     </aside>
   `;
@@ -439,7 +452,6 @@ function renderAdd() {
         <section class="card module photo-board">
           <div class="row"><div><p class="mini-label blue">Photos</p><h3>Build the putter card</h3></div><button class="text-button" type="button" data-action="pick-upload">Upload</button></div>
           <p class="muted photo-help">Tap a labeled slot to open your camera. Use Upload to choose a photo from your library or files.</p>
-          <input id="putter-photo-camera-input" type="file" accept="image/*" capture="environment" data-input="putter-photo-camera" hidden />
           <input id="putter-photo-library-input" type="file" accept="image/*" data-input="putter-photo-library" hidden />
           ${photoSlot(PHOTO_SLOTS[0], true)}
           <div class="photo-slot-grid">${PHOTO_SLOTS.slice(1).map((slot) => photoSlot(slot)).join('')}</div>
@@ -600,7 +612,11 @@ function render() {
     account: renderAccount
   };
   app.innerHTML = `${(screens[state.route] || renderHome)()}${photoViewer()}`;
-  app.scrollTo({ top: 0, behavior: 'instant' });
+  if (preserveScroll) {
+    preserveScroll = false;
+  } else {
+    app.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 document.addEventListener('click', (event) => {
@@ -652,39 +668,60 @@ document.addEventListener('click', (event) => {
   if (action === 'like') showToast('Liked. Social activity is saved locally for now.');
   if (action === 'select-photo-slot') {
     state.activePhotoSlot = actionEl.dataset.slot || 'address';
-    document.querySelector('[data-input="putter-photo-camera"]') && (document.querySelector('[data-input="putter-photo-camera"]').value = '');
+    const input = actionEl.querySelector('[data-input="putter-photo-camera"]');
+    if (input) input.value = '';
     saveState();
   }
   if (action === 'retake-photo') {
     state.activePhotoSlot = actionEl.dataset.slot || 'address';
+    state.photoDeleteSlot = null;
     saveState();
-    const input = document.querySelector('[data-input="putter-photo-camera"]');
+    const input = document.querySelector(`[data-input="putter-photo-camera"][data-slot="${state.activePhotoSlot}"]`);
     if (input) input.value = '';
     input?.click();
   }
   if (action === 'delete-photo') {
-    const slot = actionEl.dataset.slot;
+    state.photoDeleteSlot = actionEl.dataset.slot || state.photoPreview?.slot || null;
+    saveState();
+    preserveScroll = true;
+    render();
+  }
+  if (action === 'cancel-delete-photo') {
+    state.photoDeleteSlot = null;
+    saveState();
+    preserveScroll = true;
+    render();
+  }
+  if (action === 'confirm-delete-photo') {
+    const slot = actionEl.dataset.slot || state.photoDeleteSlot;
     if (slot) {
       state.pendingPhotos = { ...(state.pendingPhotos || {}) };
-      delete state.pendingPhotos[slot];
+      state.pendingPhotos[slot] = '';
       if (slot === 'address') state.pendingPhoto = '';
+      state.photoPreview = null;
+      state.photoDeleteSlot = null;
       saveState();
       showToast(`${PHOTO_SLOTS.find(([id]) => id === slot)?.[1] || 'Photo'} photo deleted.`);
+      preserveScroll = true;
       render();
     }
   }
   if (action === 'view-photo') {
-    state.photoPreview = { src: actionEl.dataset.photoSrc, label: actionEl.dataset.photoLabel };
+    state.photoPreview = { src: actionEl.dataset.photoSrc, label: actionEl.dataset.photoLabel, slot: actionEl.dataset.slot || '' };
+    state.photoDeleteSlot = null;
     saveState();
+    preserveScroll = true;
     render();
   }
   if (action === 'close-photo') {
     state.photoPreview = null;
+    state.photoDeleteSlot = null;
     saveState();
+    preserveScroll = true;
     render();
   }
   if (action === 'pick-photo') {
-    const input = document.querySelector('[data-input="putter-photo-camera"]');
+    const input = document.querySelector(`[data-input="putter-photo-camera"][data-slot="${state.activePhotoSlot || 'address'}"]`);
     if (input) input.value = '';
     input?.click();
   }
@@ -744,6 +781,7 @@ document.addEventListener('submit', (event) => {
     state.pendingPhotos = {};
     state.activePhotoSlot = 'address';
     state.photoPreview = null;
+    state.photoDeleteSlot = null;
     showToast(`${putter.model} added to your collection.`);
     setRoute('collection');
   }
@@ -769,12 +807,13 @@ document.addEventListener('change', (event) => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    const slot = state.activePhotoSlot || 'address';
+    const slot = input.dataset.slot || state.activePhotoSlot || 'address';
     state.pendingPhotos = { ...(state.pendingPhotos || {}), [slot]: reader.result };
     if (slot === 'address') state.pendingPhoto = reader.result;
     saveState();
     showToast(`${PHOTO_SLOTS.find(([id]) => id === slot)?.[1] || 'Photo'} photo added locally.`);
     input.value = '';
+    preserveScroll = true;
     render();
   };
   reader.readAsDataURL(file);
