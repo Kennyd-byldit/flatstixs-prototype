@@ -182,9 +182,10 @@ function updateNav() {
 }
 
 function topbar(title, showSearch = true) {
+  const displayTitle = title === 'Home' && state.profile.handle ? state.profile.handle : title;
   return `
     <header class="topbar">
-      <div>${brandWordmark()}<h2>${title}</h2></div>
+      <div>${brandWordmark()}<h2>${displayTitle}</h2></div>
       ${showSearch ? '<button class="ghost" data-route="search">Search</button>' : '<span></span>'}
       <div class="top-actions"><button class="ghost reset-chip" data-action="reset-app">Reset</button><button class="avatar" data-action="account">${state.profile.initials || 'KD'}</button></div>
     </header>
