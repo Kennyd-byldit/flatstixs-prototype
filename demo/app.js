@@ -173,7 +173,7 @@ function updateNav() {
 function topbar(title, showSearch = true) {
   return `
     <header class="topbar">
-      <div><p class="brand-mark">FlatStiks</p><h2>${title}</h2></div>
+      <div>${brandWordmark()}<h2>${title}</h2></div>
       ${showSearch ? '<button class="ghost" data-route="search">Search</button>' : '<span></span>'}
       <button class="avatar" data-action="account">${state.profile.initials || 'KD'}</button>
     </header>
@@ -184,12 +184,16 @@ function photo(src, cls = 'hero-photo', alt = 'Putter photo') {
   return `<div class="photo ${cls}">${src ? `<img src="${src}" alt="${alt}" />` : 'Photo'}</div>`;
 }
 
+function brandWordmark(className = '') {
+  return `<strong class="split-wordmark ${className}" aria-label="FlatStiks"><span>Flat</span><em>Stiks</em></strong>`;
+}
+
 function renderLanding() {
   return `
     <section class="screen landing precision-landing">
       <div class="landing-lockup">
         <img class="landing-logo" src="${LOGO_MARK}" alt="FlatStiks mark" />
-        <p class="brand-mark">FlatStiks</p>
+        ${brandWordmark('landing-wordmark')}
         <h1><span>A Clubhouse for</span><span>FlatStik Collectors.</span></h1>
         <p class="muted landing-copy">Show off your collection, follow other collectors, and find the next FlatStik for your bag.</p>
       </div>
@@ -205,7 +209,7 @@ function renderLanding() {
 function renderCreate() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="landing">Back</button><p class="brand-mark">FlatStiks</p></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="landing">Back</button>${brandWordmark('screen-wordmark')}</div>
       <h1>Create your collector profile.</h1>
       <p class="muted">Create your FlatStiks profile. For now this saves on this device; Supabase will make it real across devices later.</p>
       <form class="card module form-grid" data-form="create-account" autocomplete="on">
@@ -221,7 +225,7 @@ function renderCreate() {
 function renderSetup() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="create">Back</button><p class="brand-mark">FlatStiks</p></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-route="create">Back</button>${brandWordmark('screen-wordmark')}</div>
       <h1>Set up your collection vibe.</h1>
       <p class="muted">These details help FlatStiks shape your Home feed and suggested collectors.</p>
       <form class="card module form-grid" data-form="setup-profile">
