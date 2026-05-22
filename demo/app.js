@@ -19,6 +19,7 @@ const prototypeSeed = {
   inboxView: 'list',
   selectedPutterId: 'newport-2',
   editingPutterId: null,
+  history: [],
   following: ['@rollcollector'],
   profile: {
     name: 'Kenny D.',
@@ -146,10 +147,20 @@ function findPutter(id = state.selectedPutterId) {
 }
 
 function setRoute(route, options = {}) {
+  if (!options.replace && state.route !== route) {
+    state.history = [...(state.history || []), state.route].slice(-12);
+  }
   state.route = route;
   if (route === 'inbox') state.inboxView = 'list';
   if (options.selectedPutterId) state.selectedPutterId = options.selectedPutterId;
   if (options.editingPutterId) state.editingPutterId = options.editingPutterId;
+  saveState();
+  render();
+}
+
+function goBack(fallback = 'home') {
+  const previous = (state.history || []).pop();
+  state.route = previous || fallback;
   saveState();
   render();
 }
@@ -333,7 +344,7 @@ function renderDetail() {
   const putter = findPutter();
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="back-home">Back</button><button class="ghost" data-action="save-putter">Save</button></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Back</button><button class="ghost" data-action="save-putter">Save</button></div>
       <section class="card module">${photo(putter.img, 'hero-photo', `${putter.brand} ${putter.model}`)}</section>
       <section class="card module"><div class="row"><div><p class="mini-label blue">${putter.brand}</p><h2>${putter.model}</h2></div><span class="badge ${putter.visibility === 'Private' ? 'private' : ''}">${putter.status}</span></div><div class="head" style="margin-top:.9rem"><div class="avatar small">${putter.ownerInitials}</div><div><strong>${putter.owner}</strong><span>${putter.mine ? 'Your collection item' : '38 putters · Scotty + Ping collector'}</span></div><button class="ghost" data-action="${putter.mine ? 'edit-current' : 'follow'}" data-handle="${putter.owner}">${putter.mine ? 'Edit' : state.following.includes(putter.owner) ? 'Following' : 'Follow'}</button></div></section>
       <section class="card module"><p class="mini-label blue">Specs</p><div class="grid"><div class="field-card card"><span class="muted">Length</span><strong>${putter.length}</strong></div><div class="field-card card"><span class="muted">Hand</span><strong>${putter.handedness}</strong></div><div class="field-card card"><span class="muted">Condition</span><strong>${putter.condition}</strong></div><div class="field-card card"><span class="muted">Headcover</span><strong>${putter.headcover}</strong></div></div></section>
@@ -346,7 +357,7 @@ function renderDetail() {
 function renderAdd() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="back-home">Cancel</button><div><p class="mini-label">New Collection Item</p><h2>Add Putter</h2></div><button class="ghost" data-action="draft-putter">Draft</button></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Cancel</button><div><p class="mini-label">New Collection Item</p><h2>Add Putter</h2></div><button class="ghost" data-action="draft-putter">Draft</button></div>
       <form data-form="add-putter">
         <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><button class="text-button" type="button" data-action="pick-photo">Upload</button></div><input type="file" accept="image/*" capture="environment" data-input="putter-photo" hidden />${photo(state.pendingPhoto || (IS_PROTOTYPE ? IMG.hero : ''), 'hero-photo')}<div class="grid"><div class="photo thumb">${state.pendingPhoto ? `<img src="${state.pendingPhoto}" alt="Uploaded putter" />` : IS_PROTOTYPE ? `<img src="${IMG.face}" alt="Putter face" />` : 'Face'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.back}" alt="Putter back" />` : 'Back'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.profile}" alt="Putter profile" />` : 'Profile'}</div><div class="photo dark thumb">Grip</div></div></section>
         <section class="card module"><p class="mini-label blue">Details</p><div class="form-grid">
@@ -359,7 +370,7 @@ function renderAdd() {
           <label>Visibility<select name="visibility">${optionList(['Public','Followers Only','Private'], state.profile.defaultVisibility)}</select></label>
           <label>Story / Notes<textarea name="story" placeholder="Condition notes, story, trade preferences...">${demoValue('Clean gamer with original headcover. Light sole chatter, face milling still sharp.')}</textarea></label>
         </div></section>
-        <div class="sticky-actions"><button class="ghost" type="button" data-action="draft-putter">Save Draft</button><button class="btn" type="submit">Add to Collection</button></div>
+        <div class="form-actions"><button class="ghost" type="button" data-action="draft-putter">Save Draft</button><button class="btn" type="submit">Add to Collection</button></div>
       </form>
     </section>
   `;
@@ -385,7 +396,7 @@ function renderCollectorProfile() {
   const followed = state.following.includes('@rollcollector');
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="back-home">Back</button><button class="ghost">Share</button></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Back</button><button class="ghost">Share</button></div>
       <section class="card module" style="text-align:center"><div class="avatar large">RC</div><p class="mini-label blue">@ROLLCOLLECTOR</p><h2>Ryan Cole</h2><p class="muted">Scotty blades, old Ping Ansers, and anything with honest face milling.</p><div class="tags" style="justify-content:center"><em>Scotty</em><em>Ping</em><em>LAB</em></div><div class="grid" style="margin-top:.8rem"><div class="card field-card"><strong>38</strong><span class="muted">Putters</span></div><div class="card field-card"><strong>1.8K</strong><span class="muted">Followers</span></div></div><div class="sticky-actions" style="position:static;margin-top:.8rem"><button class="btn" data-action="follow" data-handle="@rollcollector">${followed ? 'Following' : 'Follow'}</button><button class="ghost" data-route="inbox">Message</button></div></section>
       <div class="tabs"><button class="active">Collection</button><button>Trade</button><button>Posts</button><button>Wishlist</button></div>
       ${socialCard(state.putters[0], 'Featured putter')}
@@ -443,7 +454,7 @@ function renderThread() {
 function renderAccount() {
   return `
     <section class="screen">
-      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="back-home">Back</button><div><p class="mini-label">Account</p><h2>Settings</h2></div><button class="ghost" data-route="home">Done</button></div>
+      <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Back</button><div><p class="mini-label">Account</p><h2>Settings</h2></div><button class="ghost" data-route="home">Done</button></div>
       <section class="card module head"><div class="avatar">${state.profile.initials}</div><div><p class="mini-label blue">${state.profile.handle}</p><h3>${state.profile.name}</h3><span>${state.profile.collectorType} · ${state.profile.location}</span></div><button class="ghost" data-route="setup">Edit</button></section>
       <section class="card module form-grid"><p class="mini-label blue">Profile</p><div class="field-card card"><span class="muted">Bio</span><strong>${state.profile.bio}</strong></div><div class="field-card card"><span class="muted">Favorite Brands</span><strong>${state.profile.favoriteBrands}</strong></div></section>
       <section class="card module form-grid"><p class="mini-label blue">Privacy</p><div class="field-card card"><span class="muted">Account visibility</span><strong>${state.profile.privacy}</strong></div><div class="field-card card"><span class="muted">Default putter visibility</span><strong>${state.profile.defaultVisibility}</strong></div><div class="field-card card"><span class="muted">Follow requests</span><strong>${state.profile.privacy === 'Private' ? 'Required' : 'Off for public'}</strong></div><div class="field-card card"><span class="muted">Show estimated values</span><strong>Only me</strong></div></section>
@@ -556,7 +567,7 @@ document.addEventListener('click', (event) => {
   if (action === 'draft-putter') showToast('Draft saved locally.');
   if (action === 'save-putter') showToast('Putter saved.');
   if (action === 'send-message') showToast('Message sent locally.');
-  if (action === 'back-home') setRoute('home');
+  if (action === 'go-back') goBack('home');
   if (action === 'edit-current') {
     state.editingPutterId = state.selectedPutterId;
     setRoute('edit');
@@ -610,7 +621,10 @@ document.addEventListener('submit', (event) => {
   }
 });
 
-if (state.onboarded && ['landing', 'create', 'setup'].includes(state.route)) state.route = 'home';
+if (state.onboarded && ['landing', 'create', 'setup'].includes(state.route)) {
+  state.route = 'home';
+  state.history = [];
+}
 render();
 
 
