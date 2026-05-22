@@ -155,7 +155,14 @@ function mergeState(base, saved) {
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch (error) {
+    console.warn('Unable to save local app state.', error);
+    showToast('That photo is too large to save locally. Try a smaller image.');
+    return false;
+  }
 }
 
 function allPutters() {
@@ -595,6 +602,34 @@ function putterFromForm(form) {
   };
 }
 
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function compressPhoto(file) {
+  const original = await readFileAsDataUrl(file);
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      const maxSize = 1200;
+      const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.76));
+    };
+    image.onerror = () => resolve(original);
+    image.src = original;
+  });
+}
+
 function render() {
   updateNav();
   const screens = {
@@ -801,20 +836,31 @@ if (state.onboarded && ['landing', 'create', 'setup'].includes(state.route)) {
 render();
 
 
-document.addEventListener('change', (event) => {
+document.addEventListener('change', async (event) => {
   const input = event.target.closest('[data-input^="putter-photo"]');
   const file = input?.files?.[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const slot = input.dataset.slot || state.activePhotoSlot || 'address';
-    state.pendingPhotos = { ...(state.pendingPhotos || {}), [slot]: reader.result };
-    if (slot === 'address') state.pendingPhoto = reader.result;
-    saveState();
+  const slot = input.dataset.slot || state.activePhotoSlot || 'address';
+  showToast('Optimizing photo for this demo...');
+  try {
+    const photoData = await compressPhoto(file);
+    state.pendingPhotos = { ...(state.pendingPhotos || {}), [slot]: photoData };
+    if (slot === 'address') state.pendingPhoto = photoData;
+    const saved = saveState();
+    if (!saved) {
+      state.pendingPhotos = { ...(state.pendingPhotos || {}) };
+      delete state.pendingPhotos[slot];
+      if (slot === 'address') state.pendingPhoto = '';
+      input.value = '';
+      return;
+    }
     showToast(`${PHOTO_SLOTS.find(([id]) => id === slot)?.[1] || 'Photo'} photo added locally.`);
     input.value = '';
     preserveScroll = true;
     render();
-  };
-  reader.readAsDataURL(file);
+  } catch (error) {
+    console.warn('Unable to process photo.', error);
+    input.value = '';
+    showToast('Could not add that photo. Try another image.');
+  }
 });
