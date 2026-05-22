@@ -198,10 +198,10 @@ function photo(src, cls = 'hero-photo', alt = 'Putter photo') {
 
 function photoPicker(src) {
   return `
-    <button class="photo hero-photo photo-picker" type="button" data-action="pick-photo" aria-label="Add putter photo">
+    <label class="photo hero-photo photo-picker" for="putter-photo-input" aria-label="Add putter photo">
       ${src ? `<img src="${src}" alt="Uploaded putter" />` : '<span class="photo-empty">Tap to open camera</span>'}
-      <small>${src ? 'Tap to replace photo' : 'Take or upload a photo'}</small>
-    </button>
+      <small>${src ? 'Tap to replace photo' : 'Tap to take photo'}</small>
+    </label>
   `;
 }
 
@@ -385,7 +385,7 @@ function renderAdd() {
     <section class="screen">
       <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Cancel</button><div><p class="mini-label">New Collection Item</p><h2>Add Putter</h2></div><button class="ghost" data-action="draft-putter">Draft</button></div>
       <form data-form="add-putter">
-        <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><button class="text-button" type="button" data-action="pick-photo">Upload</button></div><input type="file" accept="image/*" capture="environment" data-input="putter-photo" hidden />${photoPicker(mainPhoto)}<div class="grid"><div class="photo thumb">${state.pendingPhoto ? `<img src="${state.pendingPhoto}" alt="Uploaded putter" />` : IS_PROTOTYPE ? `<img src="${IMG.face}" alt="Putter face" />` : 'Face'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.back}" alt="Putter back" />` : 'Back'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.profile}" alt="Putter profile" />` : 'Profile'}</div><div class="photo dark thumb">Grip</div></div></section>
+        <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><p class="muted photo-help">Tap photo area</p></div><input id="putter-photo-input" type="file" accept="image/*" capture="environment" data-input="putter-photo" hidden />${photoPicker(mainPhoto)}<div class="grid"><div class="photo thumb">${state.pendingPhoto ? `<img src="${state.pendingPhoto}" alt="Uploaded putter" />` : IS_PROTOTYPE ? `<img src="${IMG.face}" alt="Putter face" />` : 'Face'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.back}" alt="Putter back" />` : 'Back'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.profile}" alt="Putter profile" />` : 'Profile'}</div><div class="photo dark thumb">Grip</div></div></section>
         <section class="card module"><p class="mini-label blue">Details</p><div class="form-grid">
           <label>Brand<select name="brand">${optionList(['Select brand','Scotty Cameron','Ping','Bettinardi','Odyssey','LAB Golf','TaylorMade','Other'], demoSelected('Scotty Cameron', 'Select brand'))}</select></label>
           <label>Model<input name="model" value="${demoValue('Studio Style Newport 2')}" placeholder="Model name" /></label>
