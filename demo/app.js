@@ -290,7 +290,11 @@ function socialCard(putter = state.putters[0], meta = 'Added to collection · 12
 }
 
 function renderHome() {
-  const feed = state.tab === 'following' ? [state.putters[0], ...state.myPutters] : [...state.putters, ...state.myPutters];
+  const followedPutters = state.putters.filter((putter) => state.following.includes(putter.owner));
+  const followingFeed = [...followedPutters, ...state.myPutters];
+  const forYouFeed = [...state.putters, ...state.myPutters];
+  const feed = state.tab === 'following' ? followingFeed : forYouFeed;
+  const emptyFollowing = state.tab === 'following' && feed.length === 0;
   return `
     <section class="screen">
       ${topbar('Home')}
@@ -303,8 +307,19 @@ function renderHome() {
         </div>
       </section>
       <div class="tabs"><button class="${state.tab === 'following' ? 'active' : ''}" data-tab="following">Following</button><button class="${state.tab === 'foryou' ? 'active' : ''}" data-tab="foryou">For You</button></div>
-      ${feed.map((putter, index) => socialCard(putter, index === 0 ? 'Added to collection · 12m' : 'Collection update · 38m')).join('')}
-      <aside class="card module"><p class="mini-label blue">For You</p><h3>3 putters match your brands</h3><p class="muted">Scotty Cameron, Ping, and LAB activity is trending among collectors like you.</p></aside>
+      ${emptyFollowing ? emptyFollowingCard() : feed.map((putter, index) => socialCard(putter, index === 0 ? 'Added to collection · 12m' : 'Collection update · 38m')).join('')}
+      ${state.tab === 'foryou' ? '<aside class="card module"><p class="mini-label blue">For You</p><h3>Sample discovery feed</h3><p class="muted">Follow a collector above to move their activity into your Following feed.</p></aside>' : ''}
+    </section>
+  `;
+}
+
+function emptyFollowingCard() {
+  return `
+    <section class="card module empty-state">
+      <p class="mini-label blue">Following</p>
+      <h3>Your feed is empty for now.</h3>
+      <p class="muted">Follow a suggested collector above, or switch to For You to browse sample putters and collectors.</p>
+      <button class="btn" data-tab="foryou">Browse For You</button>
     </section>
   `;
 }
