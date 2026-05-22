@@ -186,7 +186,7 @@ function topbar(title, showSearch = true) {
     <header class="topbar">
       <div>${brandWordmark()}<h2>${title}</h2></div>
       ${showSearch ? '<button class="ghost" data-route="search">Search</button>' : '<span></span>'}
-      <button class="avatar" data-action="account">${state.profile.initials || 'KD'}</button>
+      <div class="top-actions"><button class="ghost reset-chip" data-action="reset-app">Reset</button><button class="avatar" data-action="account">${state.profile.initials || 'KD'}</button></div>
     </header>
   `;
 }
@@ -580,8 +580,9 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'reset-app') {
     localStorage.removeItem(STORAGE_KEY);
-    Object.assign(state, structuredClone(seed));
-    showToast('Local FlatStiks data reset.');
+    Object.keys(state).forEach((key) => delete state[key]);
+    Object.assign(state, structuredClone(seed), { route: 'landing', onboarded: false, history: [] });
+    showToast(`${IS_PROTOTYPE ? 'Prototype' : 'App'} reset to the landing page.`);
     render();
   }
 });
