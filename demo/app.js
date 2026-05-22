@@ -11,6 +11,20 @@ const IMG = {
 const APP_MODE = document.body.dataset.mode === 'prototype' ? 'prototype' : 'app';
 const IS_PROTOTYPE = APP_MODE === 'prototype';
 const STORAGE_KEY = `flatstiks-${APP_MODE}-v1`;
+const PHOTO_SLOTS = [
+  ['address', 'Address', 'Top-down setup photo'],
+  ['face', 'Face', 'Show the milling'],
+  ['sole', 'Sole', 'Condition + stamping'],
+  ['back', 'Back', 'Cavity / bumpers'],
+  ['grip', 'Grip', 'Grip and shaft']
+];
+const DEMO_PHOTOS = {
+  address: IMG.hero,
+  face: IMG.face,
+  sole: IMG.profile,
+  back: IMG.back,
+  grip: ''
+};
 
 const prototypeSeed = {
   onboarded: false,
@@ -109,7 +123,9 @@ const appSeed = {
     defaultVisibility: 'Public'
   },
   myPutters: [],
-  pendingPhoto: ''
+  pendingPhoto: '',
+  pendingPhotos: {},
+  activePhotoSlot: 'address'
 };
 
 const seed = IS_PROTOTYPE ? prototypeSeed : appSeed;
@@ -196,11 +212,22 @@ function photo(src, cls = 'hero-photo', alt = 'Putter photo') {
   return `<div class="photo ${cls}">${src ? `<img src="${src}" alt="${alt}" />` : 'Photo'}</div>`;
 }
 
-function photoPicker(src) {
+function pendingPhotos() {
+  return { ...(state.pendingPhotos || {}), ...(state.pendingPhoto ? { address: state.pendingPhoto } : {}) };
+}
+
+function photoForSlot(slot) {
+  const photos = pendingPhotos();
+  return photos[slot] || (IS_PROTOTYPE ? DEMO_PHOTOS[slot] : '');
+}
+
+function photoSlot([slot, label, hint], main = false) {
+  const src = photoForSlot(slot);
   return `
-    <label class="photo hero-photo photo-picker" for="putter-photo-input" aria-label="Add putter photo">
-      ${src ? `<img src="${src}" alt="Uploaded putter" />` : '<span class="photo-empty">Tap to open camera</span>'}
-      <small>${src ? 'Tap to replace photo' : 'Tap to take photo'}</small>
+    <label class="photo-slot ${main ? 'main' : ''}" for="putter-photo-camera-input" data-action="select-photo-slot" data-slot="${slot}">
+      <div class="photo ${main ? 'hero-photo' : 'slot-photo'}">${src ? `<img src="${src}" alt="${label} putter photo" />` : '<span class="photo-empty">Tap to add</span>'}</div>
+      <strong>${label}</strong>
+      <span>${hint}</span>
     </label>
   `;
 }
@@ -380,12 +407,18 @@ function renderDetail() {
 }
 
 function renderAdd() {
-  const mainPhoto = state.pendingPhoto || (IS_PROTOTYPE ? IMG.hero : '');
   return `
     <section class="screen">
       <div class="row" style="margin-bottom:1rem"><button class="ghost" data-action="go-back">Cancel</button><div><p class="mini-label">New Collection Item</p><h2>Add Putter</h2></div><button class="ghost" data-action="draft-putter">Draft</button></div>
       <form data-form="add-putter">
-        <section class="card module"><div class="row"><div><p class="mini-label blue">Photos</p><h3>Add 3-5 clear photos</h3></div><button class="text-button" type="button" data-action="pick-photo">Upload</button></div><input id="putter-photo-input" type="file" accept="image/*" capture="environment" data-input="putter-photo" hidden />${photoPicker(mainPhoto)}<p class="muted photo-help">Tap the photo area to open your camera, or use Upload to choose from files.</p><div class="grid"><div class="photo thumb">${state.pendingPhoto ? `<img src="${state.pendingPhoto}" alt="Uploaded putter" />` : IS_PROTOTYPE ? `<img src="${IMG.face}" alt="Putter face" />` : 'Face'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.back}" alt="Putter back" />` : 'Back'}</div><div class="photo thumb">${IS_PROTOTYPE ? `<img src="${IMG.profile}" alt="Putter profile" />` : 'Profile'}</div><div class="photo dark thumb">Grip</div></div></section>
+        <section class="card module photo-board">
+          <div class="row"><div><p class="mini-label blue">Photos</p><h3>Build the putter card</h3></div><button class="text-button" type="button" data-action="pick-upload">Upload</button></div>
+          <p class="muted photo-help">Tap a labeled slot to open your camera. Use Upload to choose a photo from your library or files.</p>
+          <input id="putter-photo-camera-input" type="file" accept="image/*" capture="environment" data-input="putter-photo-camera" hidden />
+          <input id="putter-photo-library-input" type="file" accept="image/*" data-input="putter-photo-library" hidden />
+          ${photoSlot(PHOTO_SLOTS[0], true)}
+          <div class="photo-slot-grid">${PHOTO_SLOTS.slice(1).map((slot) => photoSlot(slot)).join('')}</div>
+        </section>
         <section class="card module"><p class="mini-label blue">Details</p><div class="form-grid">
           <label>Brand<select name="brand">${optionList(['Select brand','Scotty Cameron','Ping','Bettinardi','Odyssey','LAB Golf','TaylorMade','Other'], demoSelected('Scotty Cameron', 'Select brand'))}</select></label>
           <label>Model<input name="model" value="${demoValue('Studio Style Newport 2')}" placeholder="Model name" /></label>
@@ -500,6 +533,8 @@ function initialsFromName(name) {
 
 function putterFromForm(form) {
   const data = Object.fromEntries(new FormData(form));
+  const photos = pendingPhotos();
+  const heroPhoto = photos.address || Object.values(photos).find(Boolean) || (IS_PROTOTYPE ? IMG.hero : '');
   return {
     id: `my-${Date.now()}`,
     owner: state.profile.handle,
@@ -513,7 +548,8 @@ function putterFromForm(form) {
     status: data.status,
     visibility: data.visibility,
     headcover: 'Included',
-    img: state.pendingPhoto || (IS_PROTOTYPE ? IMG.hero : ''),
+    img: heroPhoto,
+    photos,
     story: data.story || 'No story added yet.',
     mine: true,
     privateSerial: '',
@@ -589,7 +625,16 @@ document.addEventListener('click', (event) => {
     render();
   }
   if (action === 'like') showToast('Liked. Social activity is saved locally for now.');
-  if (action === 'pick-photo') document.querySelector('[data-input="putter-photo"]')?.click();
+  if (action === 'select-photo-slot') {
+    state.activePhotoSlot = actionEl.dataset.slot || 'address';
+    saveState();
+  }
+  if (action === 'pick-photo') document.querySelector('[data-input="putter-photo-camera"]')?.click();
+  if (action === 'pick-upload') {
+    state.activePhotoSlot = 'address';
+    saveState();
+    document.querySelector('[data-input="putter-photo-library"]')?.click();
+  }
   if (action === 'draft-putter') showToast('Draft saved locally.');
   if (action === 'save-putter') showToast('Putter saved.');
   if (action === 'send-message') showToast('Message sent locally.');
@@ -636,6 +681,8 @@ document.addEventListener('submit', (event) => {
     state.myPutters.unshift(putter);
     state.selectedPutterId = putter.id;
     state.pendingPhoto = '';
+    state.pendingPhotos = {};
+    state.activePhotoSlot = 'address';
     showToast(`${putter.model} added to your collection.`);
     setRoute('collection');
   }
@@ -656,14 +703,16 @@ render();
 
 
 document.addEventListener('change', (event) => {
-  const input = event.target.closest('[data-input="putter-photo"]');
+  const input = event.target.closest('[data-input^="putter-photo"]');
   const file = input?.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    state.pendingPhoto = reader.result;
+    const slot = state.activePhotoSlot || 'address';
+    state.pendingPhotos = { ...(state.pendingPhotos || {}), [slot]: reader.result };
+    if (slot === 'address') state.pendingPhoto = reader.result;
     saveState();
-    showToast('Photo added locally.');
+    showToast(`${PHOTO_SLOTS.find(([id]) => id === slot)?.[1] || 'Photo'} photo added locally.`);
     render();
   };
   reader.readAsDataURL(file);

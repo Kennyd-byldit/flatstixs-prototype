@@ -70,10 +70,16 @@ h3 { margin-bottom: .38rem; font-size: 1.14rem; line-height: 1.05; letter-spacin
 .photo img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
 .photo.dark { background: linear-gradient(145deg, rgba(143,214,255,.11), rgba(47,155,255,.08)), rgba(37,44,48,.8); color: var(--quiet); border-style: dashed; }
 .hero-photo { height: 210px; margin: .82rem 0; }
-.photo-picker { position: relative; width: 100%; padding: 0; cursor: pointer; }
-.photo-picker small { position: absolute; left: 50%; bottom: .72rem; transform: translateX(-50%); padding: .45rem .7rem; border-radius: 999px; background: rgba(22,27,30,.82); color: var(--blue-soft); font: 800 .68rem/1 "Spline Sans", sans-serif; white-space: nowrap; box-shadow: 0 12px 26px rgba(5,8,10,.2); }
 .photo-empty { display: grid; place-items: center; width: 100%; height: 100%; color: rgba(22,27,30,.58); font: 900 .82rem/1 "Chivo Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
 .photo-help { margin: -.25rem 0 .7rem; font-size: .72rem; }
+.photo-board .row { align-items: flex-start; }
+.photo-slot { display: grid; gap: .32rem; cursor: pointer; }
+.photo-slot .photo { margin: 0; width: 100%; box-shadow: inset 0 0 0 1px rgba(22,27,30,.05); transition: border-color .18s ease, transform .18s ease; }
+.photo-slot:active .photo { transform: scale(.985); border-color: rgba(47,155,255,.45); }
+.photo-slot strong { color: var(--text); font-size: .8rem; letter-spacing: -.02em; }
+.photo-slot span { color: var(--muted); font-size: .68rem; line-height: 1.25; text-transform: none; letter-spacing: 0; font-family: "Spline Sans", sans-serif; font-weight: 700; }
+.photo-slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .68rem; margin-top: .72rem; }
+.slot-photo { height: 104px; border-radius: 18px; }
 .medium-photo { height: 145px; margin: .8rem 0; }
 .thumb { width: 74px; height: 58px; flex: 0 0 auto; border-radius: 16px; }
 .badge { display: inline-flex; align-items: center; justify-content: center; padding: .46rem .58rem; border-radius: 999px; border: 1px solid rgba(47,155,255,.35); background: rgba(47,155,255,.17); color: var(--blue-soft); font-size: .64rem; font-weight: 900; white-space: nowrap; }
