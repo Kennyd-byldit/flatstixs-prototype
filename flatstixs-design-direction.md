@@ -270,6 +270,27 @@ Typography is not fully locked yet.
 
 Current mockups use a technical sans-serif direction that works well enough for concepting. Final font selection should happen after core MVP screens are designed with more real content.
 
+### Selected Logo / App Icon Direction
+
+The selected FlatStixs logo/app icon direction is **Split Depth: Blue / Ring / White**.
+
+The mark is an FS monogram inside a technical dial:
+
+- Top half of the letters: electric blue
+- Thin middle band through the letters: same color as the outer dial ring
+- Bottom half of the letters: cool near-white
+- North/south electric-blue alignment ticks
+- Deep graphite app-icon tile
+
+Current source assets:
+
+- `brand/flatstixs-mark-split-depth.svg`
+- `brand/flatstixs-mark-split-depth-app-icon.svg`
+
+Decision note:
+
+- `flatstixs-brand-decision.md`
+
 ### Provisional Typography Personality
 
 Fonts should feel:
@@ -413,8 +434,8 @@ The Gear Lab mobile mockup is the current source of truth for the visual directi
 Items to revisit later:
 
 - Final font pairing
-- Logo and wordmark
-- Icon style
+- Wordmark refinement around the selected Split Depth mark
+- Production icon export sizes
 - Real photography treatment
 - Light mode possibility
 - Exact card density

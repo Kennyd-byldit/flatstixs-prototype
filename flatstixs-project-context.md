@@ -94,6 +94,18 @@ Suggested color tokens:
 
 Logo exploration should align with Gear Lab.
 
+Selected direction:
+
+- **Split Depth: Blue / Ring / White**
+- FS monogram inside a technical dial mark
+- Top letter band: electric blue
+- Thin middle letter band: same color as the outer ring
+- Bottom letter band: cool near-white
+- North/south electric-blue alignment ticks
+- Deep graphite app-icon tile
+- Source assets: `brand/flatstixs-mark-split-depth.svg` and `brand/flatstixs-mark-split-depth-app-icon.svg`
+- Decision note: `flatstixs-brand-decision.md`
+
 Good directions:
 
 - Modern technical wordmark

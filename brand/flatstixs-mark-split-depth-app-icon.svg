@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">FlatStiks App Icon</title>
+  <desc id="desc">Selected FlatStiks app icon: Split Depth FS dial mark in the Gear Lab color system.</desc>
+  <defs>
+    <clipPath id="fsTop">
+      <rect x="0" y="0" width="1024" height="501"/>
+    </clipPath>
+    <clipPath id="fsMiddle">
+      <rect x="0" y="501" width="1024" height="34"/>
+    </clipPath>
+    <clipPath id="fsBottom">
+      <rect x="0" y="535" width="1024" height="489"/>
+    </clipPath>
+    <style>
+      .tile { fill: #20272b; }
+      .tile-stroke { fill: none; stroke: rgba(242, 247, 245, 0.14); stroke-width: 6; }
+      .ring { fill: none; stroke: rgba(143, 214, 255, 0.42); stroke-width: 34; }
+      .tick { fill: #2f9bff; }
+      .letters {
+        font-family: "Archivo", "Arial Narrow", system-ui, sans-serif;
+        font-size: 373px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+      .top { fill: #2f9bff; }
+      .middle { fill: rgba(143, 214, 255, 0.42); }
+      .bottom { fill: #f2f7f5; }
+    </style>
+  </defs>
+  <rect class="tile" x="68" y="68" width="888" height="888" rx="171"/>
+  <rect class="tile-stroke" x="68" y="68" width="888" height="888" rx="171"/>
+  <circle class="ring" cx="512" cy="512" r="307"/>
+  <text class="letters top" x="512" y="546" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsTop)">FS</text>
+  <text class="letters middle" x="512" y="546" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsMiddle)">FS</text>
+  <text class="letters bottom" x="512" y="546" text-anchor="middle" dominant-baseline="middle" clip-path="url(#fsBottom)">FS</text>
+  <path class="tick" d="M489 165h46v137h-46zM489 722h46v137h-46z"/>
+</svg>
